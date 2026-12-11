@@ -512,36 +512,3 @@ html:not(.js) .car-btn, html:not(.js) .car-ui, html:not(.js) .car-progress { dis
 .service:active, .step:active { transform: scale(.985); }
 .more a { display: inline-block; padding: 10px 4px; min-height: 44px; }
 .brand { min-height: 44px; min-width: 44px; justify-content: center; }
-
-/* ---------- 17. Phones + Facebook / Messenger in-app browser fixes ---------- */
-/* no sideways overflow (reveal slide-ins start a few px outside the screen) */
-html { overflow-x: clip; }
-.sector, .footer, .landing { overflow-x: clip; }
-.topbar { padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
-/* menu: on narrow phones the bar shows the logo only (full name sits right under it in the hero) so all links fit */
-@media (max-width: 480px) {
-  .brand { font-size: 0; gap: 0; flex: none; letter-spacing: 0; }
-  .nav { gap: 8px; padding-left: 0; padding-right: 0; justify-content: space-between; overflow: visible; }
-  .nav a { font-size: 10.5px; letter-spacing: .04em; }
-}
-@media (max-width: 380px) { .nav a { font-size: 9.5px; letter-spacing: .02em; } .nav { gap: 5px; } }
-/* greeting bubble sits to the right of the logo, never on top of it */
-@media (max-width: 719px) {
-  .core-greet { left: calc(var(--cx) + var(--core) * .5 + 12px); right: 4px; width: auto; top: calc(var(--cy) - var(--core) * .66); padding: 8px 18px 8px 9px; font-size: 11.5px; }
-  .core-greet b { font-size: 15px; }
-}
-/* chat quick replies: wrap and show in full (no inner scrolling) */
-.chat-quick { max-height: none; overflow: visible; flex: 0 0 auto; }
-.chat-log { min-height: 80px; }
-/* chat panel follows the visible area (keyboard) and the safe areas */
-.chat-panel { height: min(580px, calc(var(--vvh, 100dvh) - 150px)); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 78px + var(--vvb, 0px)); }
-@media (max-width: 520px) { .chat-panel { left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); } }
-/* Facebook / Messenger in-app browser: stable heights (no toolbar jumps), still backgrounds, nothing heavy */
-.inapp .landing { height: clamp(760px, calc(var(--vh, 1vh) * 100 - var(--header-h)), 940px); }
-.inapp .bg-sticky { height: calc(var(--vh, 1vh) * 100); clip-path: none; transition: none; }
-.inapp .js .sector:not(.is-open) .bg-sticky, .js.inapp .sector:not(.is-open) .bg-sticky { clip-path: none; }
-.inapp .bg-video { scale: 1; transition: none; }
-.inapp .bg-shade { opacity: 1; }
-.inapp .bg-sticky.bg-static .bg-video { animation: none; }
-.inapp .chat-panel { height: min(580px, calc(var(--vvh, calc(var(--vh, 1vh) * 100)) - 150px)); }
-.inapp * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
