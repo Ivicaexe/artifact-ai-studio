@@ -3,18 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Artifact.AI Studio | Brutal Sci-Fi AI Characters &amp; Epic Battles</title>
-  <meta name="description" content="Artifact.AI Studio: brutal sci-fi AI characters, monsters and epic battles by a self-taught creator from Serbia. Custom AI battle clips, character design, logo/promo animations and AI music-video visuals.">
+  <title>Artifact.AI Studio | AI Video &amp; Visuals, Made to Order</title>
+  <meta name="description" content="Artifact.AI Studio creates custom AI videos and visuals for brands, businesses and creators: short-form social clips (9:16 and horizontal), logo and promo animations, product and ad visuals, characters and mascots, music-video and event visuals, custom battles and image design.">
   <meta name="theme-color" content="#07040a">
-  <meta property="og:title" content="Artifact.AI Studio | FIGHT FOR ARTIFACT">
-  <meta property="og:description" content="Brutal sci-fi AI characters and epic battles.">
-  <meta property="og:image" content="banner-1280.jpg">
+  <meta property="og:title" content="Artifact.AI Studio | AI Video &amp; Visuals, Made to Order">
+  <meta property="og:description" content="Custom AI videos and visuals that grab attention in the first seconds. Ready-to-post formats for every platform.">
+  <meta property="og:image" content="https://ivicaexe.github.io/artifact-ai-studio/banner-1280.jpg">
+  <meta property="og:url" content="https://ivicaexe.github.io/artifact-ai-studio/">
+  <meta property="og:site_name" content="Artifact.AI Studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ivicaexe.github.io/artifact-ai-studio/">
   <meta property="og:type" content="website">
   <link rel="icon" href="logo-64.png" type="image/png">
-  <link rel="preload" href="fonts/big-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="logo.png" as="image" fetchpriority="high">
+  <link rel="preload" href="fonts/bangers-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Artifact.AI Studio","url":"https://ivicaexe.github.io/artifact-ai-studio/","logo":"https://ivicaexe.github.io/artifact-ai-studio/icon-512.png","email":"mailto:ivica.1986m@gmail.com","description":"Custom AI videos and visuals, made to order: short-form social clips, logo and brand animations, product and ad visuals, characters and mascots, music-video and event visuals, custom battles and image design.","sameAs":["https://youtube.com/@artifact.aistudio-u9i","https://www.facebook.com/MIaipro","https://www.tiktok.com/@sectorcore"]}</script>
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -23,7 +31,7 @@
   <header class="topbar">
     <a class="brand" href="#top"><img class="brand-logo" src="logo-64.png" alt="" width="28" height="28">ARTIFACT<span>.AI</span> STUDIO</a>
     <nav class="nav" aria-label="Main">
-      <a href="#about">About</a>
+      <a href="#about">What we do</a>
       <a href="#battles">Battles</a>
       <a href="#arhekton">Ārhekton</a>
       <a href="#gallery">Gallery</a>
@@ -37,7 +45,7 @@
   <nav class="rail" aria-label="Sectors">
     <i class="rail-line" aria-hidden="true"><b></b></i>
     <a href="#top" data-for="top" aria-label="Core"><span>Core</span></a>
-    <a href="#about" data-for="about" aria-label="About"><span>About</span></a>
+    <a href="#about" data-for="about" aria-label="What we do"><span>What we do</span></a>
     <a href="#battles" data-for="battles" aria-label="Battles"><span>Battles</span></a>
     <a href="#arhekton" data-for="arhekton" aria-label="Ārhekton"><span>Ārhekton</span></a>
     <a href="#gallery" data-for="gallery" aria-label="Gallery"><span>Gallery</span></a>
@@ -55,13 +63,13 @@
       <div class="landing-copy">
         <p class="kicker"><svg class="swords" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke-linecap="round" fill="none"><path d="M52 6 L22 40" stroke="#f1ece3" stroke-width="5"/><path d="M12 6 L42 40" stroke="#f1ece3" stroke-width="5"/><path d="M14 34 L30 48" stroke="#d9a441" stroke-width="5"/><path d="M50 34 L34 48" stroke="#d9a441" stroke-width="5"/><path d="M21 41 L12 52" stroke="#5a3a14" stroke-width="5"/><path d="M43 41 L52 52" stroke="#5a3a14" stroke-width="5"/></g><circle cx="10" cy="55" r="3.5" fill="#ff3b30"/><circle cx="54" cy="55" r="3.5" fill="#ff3b30"/></svg> FIGHT FOR ARTIFACT</p>
         <h1 id="hero-title" class="hero-title" aria-label="Artifact.AI Studio">Artifact<span class="ai">.AI</span> Studio</h1>
-        <p class="hero-tagline">Brutal sci-fi AI characters and epic battles</p>
+        <p class="hero-tagline">AI video &amp; visuals, made to order</p>
       </div>
 
       <button class="core" id="core" type="button" aria-label="Talk to the Artifact.AI Studio assistant" aria-haspopup="dialog">
         <img src="logo.png" alt="Artifact.AI Studio logo" width="384" height="400" decoding="async">
       </button>
-      <p class="core-hint" aria-hidden="true"><span class="hint-touch">Tap</span><span class="hint-mouse">Click</span> the core to talk &nbsp;·&nbsp; enter a sector below</p>
+      <button class="core-cue" id="core-cue" type="button" aria-label="Open the chat assistant"><svg class="bubble-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg><span><span class="hint-touch">Tap</span><span class="hint-mouse">Click</span> me &ndash; ask Artifact</span></button>
 
       <div class="nodes" role="navigation" aria-label="Sectors">
       <a class="node" href="#battles" data-sector="battles" style="--n:0">
@@ -88,8 +96,8 @@
 
       <div class="landing-cta">
         <div class="btn-row">
-          <a class="btn btn-red" href="https://youtube.com/@artifact.aistudio-u9i" target="_blank" rel="noopener">&#9654; Watch on YouTube</a>
-          <a class="btn btn-gold" href="#services">Order a custom clip</a>
+          <a class="btn btn-gold" href="#contact">Order a custom video</a>
+          <a class="btn btn-red" href="#battles">&#9654; See our work</a>
         </div>
       </div>
     </section>
@@ -98,19 +106,25 @@
     <section class="sector" id="about" aria-labelledby="about-title" data-loop="about">
       <div class="bg" aria-hidden="true">
         <div class="bg-sticky">
-          <video class="bg-video" data-loop="about" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="none" tabindex="-1"></video>
+          <video class="bg-video" data-loop="about" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="metadata" tabindex="-1"></video>
           <div class="bg-shade"></div>
         </div>
       </div>
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow"><span>SECTOR 00</span><i></i><span>About</span></p>
-          <h2 class="sec-title" id="about-title">About</h2>
+          <p class="eyebrow"><span>SECTOR 00</span><i></i><span>Solutions</span></p>
+          <h2 class="sec-title" id="about-title"><span class="burst">What We Do</span></h2>
         </header>
         <div class="card about-card">
-          <p class="about-big">Original heroes, monsters and transformations, forged with AI.</p>
-          <p>Every character and every battle is created by <strong>one self-taught creator from Serbia</strong>, who builds dark cinematic worlds frame by frame.</p>
-          <p class="about-slogan"><svg class="swords" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke-linecap="round" fill="none"><path d="M52 6 L22 40" stroke="#f1ece3" stroke-width="5"/><path d="M12 6 L42 40" stroke="#f1ece3" stroke-width="5"/><path d="M14 34 L30 48" stroke="#d9a441" stroke-width="5"/><path d="M50 34 L34 48" stroke="#d9a441" stroke-width="5"/><path d="M21 41 L12 52" stroke="#5a3a14" stroke-width="5"/><path d="M43 41 L52 52" stroke="#5a3a14" stroke-width="5"/></g><circle cx="10" cy="55" r="3.5" fill="#ff3b30"/><circle cx="54" cy="55" r="3.5" fill="#ff3b30"/></svg> FIGHT FOR ARTIFACT</p>
+          <p class="about-big">Custom AI videos and visuals that make your brand <em class="impact">impossible to scroll past.</em></p>
+          <p>We turn your idea into video and images in whatever style your project needs: cinematic, bright and playful, clean and corporate, epic fantasy or anything in between.</p>
+          <ul class="benefits">
+            <li><b>Grab attention in the first seconds</b> with visuals made to stop the scroll.</li>
+            <li><b>Stand out from competitors</b> with content made only for you.</li>
+            <li><b>Ready-to-post formats</b> for TikTok, Reels, Shorts, YouTube and your website.</li>
+            <li><b>Refined with you</b> until it fits what you need.</li>
+          </ul>
+          <a class="btn btn-gold" href="#contact">Tell us your idea</a>
         </div>
       </div>
     </section>
@@ -119,42 +133,43 @@
     <section class="sector" id="battles" aria-labelledby="battles-title" data-loop="battles">
       <div class="bg" aria-hidden="true">
         <div class="bg-sticky">
-          <video class="bg-video" data-loop="battles" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="none" tabindex="-1"></video>
+          <video class="bg-video" data-loop="battles" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="metadata" tabindex="-1"></video>
           <div class="bg-shade"></div>
         </div>
       </div>
       <div class="wrap">
         <header class="sec-head">
           <p class="eyebrow"><span>SECTOR 01</span><i></i><span>Battles</span></p>
-          <h2 class="sec-title" id="battles-title">Best Battles</h2>
+          <h2 class="sec-title" id="battles-title"><span class="burst">Best Battles</span></h2>
+          <p class="sec-lead">Custom fight scenes and transformations &ndash; one of the many styles we create to order.</p>
         </header>
         <ul class="reel">
         <li class="clip">
           <figure class="frame">
+            <video src="battle-clash.mp4" poster="battle-clash.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata"></video>
+            <figcaption><span class="idx" aria-hidden="true">01</span>Clash of the Titans</figcaption>
+          </figure>
+        </li>
+        <li class="clip">
+          <figure class="frame">
+            <video src="battle-void.mp4" poster="battle-void.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata"></video>
+            <figcaption><span class="idx" aria-hidden="true">02</span>Infinity Duel: Rise of the Void</figcaption>
+          </figure>
+        </li>
+        <li class="clip">
+          <figure class="frame">
+            <video src="battle-horror.mp4" poster="battle-horror.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata"></video>
+            <figcaption><span class="idx" aria-hidden="true">03</span>Horror Duel</figcaption>
+          </figure>
+        </li>
+        <li class="clip">
+          <figure class="frame">
             <video src="battle-best.mp4" poster="battle-best.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata"></video>
-            <figcaption><span class="idx" aria-hidden="true">01</span>Most Brutal Battle</figcaption>
-          </figure>
-        </li>
-        <li class="clip">
-          <figure class="frame">
-            <video src="battle-featured.mp4" poster="battle-featured.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata"></video>
-            <figcaption><span class="idx" aria-hidden="true">02</span>Character Intros</figcaption>
-          </figure>
-        </li>
-        <li class="clip">
-          <figure class="frame">
-            <iframe src="https://www.youtube.com/embed/OplYiWo3SHQ" title="The Intruder and the First Artifact" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            <figcaption><span class="idx" aria-hidden="true">03</span>The Intruder and the First Artifact</figcaption>
-          </figure>
-        </li>
-        <li class="clip">
-          <figure class="frame">
-            <iframe src="https://www.youtube.com/embed/PWk9QwhHmMo" title="Power Unleashed" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            <figcaption><span class="idx" aria-hidden="true">04</span>Power Unleashed</figcaption>
+            <figcaption><span class="idx" aria-hidden="true">04</span>Fire vs Ice</figcaption>
           </figure>
         </li>
         </ul>
-        <p class="more">More battles on
+        <p class="more">More work on
           <a href="https://youtube.com/@artifact.aistudio-u9i" target="_blank" rel="noopener">YouTube</a>,
           <a href="https://www.facebook.com/MIaipro" target="_blank" rel="noopener">Facebook</a> and
           <a href="https://www.tiktok.com/@sectorcore" target="_blank" rel="noopener">TikTok</a>.
@@ -166,15 +181,15 @@
     <section class="sector" id="arhekton" aria-labelledby="arhekton-title" data-loop="arhekton">
       <div class="bg" aria-hidden="true">
         <div class="bg-sticky">
-          <video class="bg-video" data-loop="arhekton" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="none" tabindex="-1"></video>
+          <video class="bg-video" data-loop="arhekton" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="metadata" tabindex="-1"></video>
           <div class="bg-shade"></div>
         </div>
       </div>
       <div class="wrap">
         <header class="sec-head">
           <p class="eyebrow"><span>SECTOR 02</span><i></i><span>Ārhekton</span></p>
-          <h2 class="sec-title" id="arhekton-title">Ārhekton Special Series</h2>
-          <p class="sec-lead">Original characters from the Artifact universe, each with its own power and story.</p>
+          <h2 class="sec-title" id="arhekton-title"><span class="burst">Ārhekton Special Series</span></h2>
+          <p class="sec-lead">Our own character series &ndash; a showcase of the character design and animation we bring to client projects.</p>
         </header>
         <ul class="reel reel-3">
         <li class="clip">
@@ -203,15 +218,15 @@
     <section class="sector" id="gallery" aria-labelledby="gallery-title" data-loop="gallery">
       <div class="bg" aria-hidden="true">
         <div class="bg-sticky">
-          <video class="bg-video" data-loop="gallery" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="none" tabindex="-1"></video>
+          <video class="bg-video" data-loop="gallery" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="metadata" tabindex="-1"></video>
           <div class="bg-shade"></div>
         </div>
       </div>
       <div class="wrap">
         <header class="sec-head">
           <p class="eyebrow"><span>SECTOR 03</span><i></i><span>Gallery</span></p>
-          <h2 class="sec-title" id="gallery-title">Gallery</h2>
-          <p class="sec-lead">Characters and worlds from the Artifact universe.</p>
+          <h2 class="sec-title" id="gallery-title"><span class="burst">Gallery</span></h2>
+          <p class="sec-lead">Still visuals: characters, worlds and concept art, ready for posters, covers and social media.</p>
         </header>
         <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Artifact gallery" tabindex="0">
           <div class="car-stage">
@@ -238,23 +253,42 @@
     <section class="sector" id="services" aria-labelledby="services-title" data-loop="services">
       <div class="bg" aria-hidden="true">
         <div class="bg-sticky">
-          <video class="bg-video" data-loop="services" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="none" tabindex="-1"></video>
+          <video class="bg-video" data-loop="services" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="metadata" tabindex="-1"></video>
           <div class="bg-shade"></div>
         </div>
       </div>
       <div class="wrap">
         <header class="sec-head">
           <p class="eyebrow"><span>SECTOR 04</span><i></i><span>Services</span></p>
-          <h2 class="sec-title" id="services-title">Services for Clients</h2>
+          <h2 class="sec-title" id="services-title"><span class="burst">Services</span></h2>
+          <p class="sec-lead">Everything is made to order &ndash; tell us where it will be used and we create it for that.</p>
         </header>
         <div class="services-grid">
-          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="swords" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke-linecap="round" fill="none"><path d="M52 6 L22 40" stroke="#f1ece3" stroke-width="5"/><path d="M12 6 L42 40" stroke="#f1ece3" stroke-width="5"/><path d="M14 34 L30 48" stroke="#d9a441" stroke-width="5"/><path d="M50 34 L34 48" stroke="#d9a441" stroke-width="5"/><path d="M21 41 L12 52" stroke="#5a3a14" stroke-width="5"/><path d="M43 41 L52 52" stroke="#5a3a14" stroke-width="5"/></g><circle cx="10" cy="55" r="3.5" fill="#ff3b30"/><circle cx="54" cy="55" r="3.5" fill="#ff3b30"/></svg></span><h3>Custom AI Battle Clips</h3><p>Brutal, cinematic AI fight scenes with original characters, made for your idea.</p></article>
-          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-4 8h8v2.5H8V10Zm1.5 4h5l-.8 3h-3.4l-.8-3Z"/></svg></span><h3>Character Design</h3><p>Original heroes, monsters and sci-fi warriors designed for your brand or story.</p></article>
-          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="m12 1 2.2 6.8L21 10l-6.8 2.2L12 19l-2.2-6.8L3 10l6.8-2.2L12 1Zm7 13 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3ZM5 15l.8 2.2L8 18l-2.2.8L5 21l-.8-2.2L2 18l2.2-.8L5 15Z"/></svg></span><h3>Logo &amp; Promo Animations</h3><p>Your logo brought to life with epic AI motion for intros, promos and ads.</p></article>
-          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7h8V3H9Z"/></svg></span><h3>AI Music-Video Visuals</h3><p>Dark, powerful AI visuals that match the energy of your music.</p></article>
+          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h12a2 2 0 0 1 2 2v2.5l4-2.5v10l-4-2.5V17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><h3>Custom AI Videos</h3><p>Made from your idea, in any style. Grab attention in the first seconds.</p></article>
+          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h10V4H7zm4 16.2a1 1 0 1 0 2 0 1 1 0 0 0-2 0z"/></svg></span><h3>Short-Form Social Clips</h3><p>Vertical 9:16 for TikTok, Reels and Shorts, horizontal on request. Ready to post.</p></article>
+          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="m12 1 2.2 6.8L21 10l-6.8 2.2L12 19l-2.2-6.8L3 10l6.8-2.2L12 1Zm7 13 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3ZM5 15l.8 2.2L8 18l-2.2.8L5 21l-.8-2.2L2 18l2.2-.8L5 15Z"/></svg></span><h3>Logo &amp; Brand Animations</h3><p>Your logo brought to life for intros, promos and ads, so your brand looks bigger.</p></article>
+          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3l1 15H3L4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z"/></svg></span><h3>Product &amp; Ad Visuals</h3><p>Eye-catching videos and images that show your product at its best.</p></article>
+          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-4 8h8v2.5H8V10Zm1.5 4h5l-.8 3h-3.4l-.8-3Z"/></svg></span><h3>Characters &amp; Mascots</h3><p>A unique character for your brand, game or story that people remember.</p></article>
+          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7h8V3H9Z"/></svg></span><h3>Music Video &amp; Event Visuals</h3><p>Visuals that match the energy of your track, show or event screen.</p></article>
+          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="swords" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke-linecap="round" fill="none"><path d="M52 6 L22 40" stroke="#f1ece3" stroke-width="5"/><path d="M12 6 L42 40" stroke="#f1ece3" stroke-width="5"/><path d="M14 34 L30 48" stroke="#d9a441" stroke-width="5"/><path d="M50 34 L34 48" stroke="#d9a441" stroke-width="5"/><path d="M21 41 L12 52" stroke="#5a3a14" stroke-width="5"/><path d="M43 41 L52 52" stroke="#5a3a14" stroke-width="5"/></g><circle cx="10" cy="55" r="3.5" fill="#ff3b30"/><circle cx="54" cy="55" r="3.5" fill="#ff3b30"/></svg></span><h3>Custom Battles &amp; Transformations</h3><p>Epic fight scenes and transformations for creators, games and fan content.</p></article>
+          <article class="card service"><span class="service-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 13h16l-5-7-4 5-3-3-4 5zm4-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><h3>Image Design</h3><p>Posters, covers, banners and social images designed to fit your brand.</p></article>
         </div>
-        <div class="contact-block">
-          <a class="btn btn-gold btn-big" href="mailto:ivica.1986m@gmail.com?subject=Custom%20AI%20video%20order">&#9993; Contact for orders</a>
+
+        <div class="how" id="how">
+          <h3 class="how-title">How it works</h3>
+          <ol class="steps">
+            <li class="step"><span class="step-n" aria-hidden="true">1</span><h4>Tell us what you need</h4><p>Your idea, where it will be posted, and any style or examples you like.</p></li>
+            <li class="step"><span class="step-n" aria-hidden="true">2</span><h4>We create and refine</h4><p>We make it, show it to you and adjust it until it fits.</p></li>
+            <li class="step"><span class="step-n" aria-hidden="true">3</span><h4>You get ready-to-use files</h4><p>In the formats you need, ready to post or publish.</p></li>
+          </ol>
+        </div>
+
+        <div class="contact-block" id="contact">
+          <h3 class="cta-title"><span class="impact">Ready to stand out?</span></h3>
+          <p class="cta-sub">Describe your idea and get a personal answer. The price is agreed individually for each project.</p>
+          <div class="btn-row contact-actions" data-contact-actions>
+            <a class="btn btn-gold btn-big" href="mailto:ivica.1986m@gmail.com?subject=Custom%20clip%20request%20%E2%80%93%20Artifact.AI%20Studio">&#9993; Email us</a>
+          </div>
           <p class="muted small">ivica.1986m@gmail.com</p>
         </div>
       </div>
@@ -264,14 +298,14 @@
     <section class="sector" id="watch" aria-labelledby="watch-title" data-loop="watch">
       <div class="bg" aria-hidden="true">
         <div class="bg-sticky">
-          <video class="bg-video" data-loop="watch" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="none" tabindex="-1"></video>
+          <video class="bg-video" data-loop="watch" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="metadata" tabindex="-1"></video>
           <div class="bg-shade"></div>
         </div>
       </div>
       <div class="wrap">
         <header class="sec-head">
           <p class="eyebrow"><span>SECTOR 05</span><i></i><span>Watch</span></p>
-          <h2 class="sec-title" id="watch-title">Watch &amp; Follow</h2>
+          <h2 class="sec-title" id="watch-title"><span class="burst">Watch &amp; Follow</span></h2>
         </header>
         <div class="links-grid">
           <a class="link-btn link-youtube" href="https://youtube.com/@artifact.aistudio-u9i" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>YouTube</a>
