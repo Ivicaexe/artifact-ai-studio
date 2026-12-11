@@ -106,6 +106,7 @@
     ' gl_FragColor=vec4(col,1.);}';
   }
   function initGL() {
+    if (doc.documentElement.classList.contains('inapp')) { killGL(); return; }   // Facebook/Messenger in-app browser: skip the heavy WebGL layer
     try { gl = fieldC.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false }); } catch (e) { gl = null; }
     if (!gl) { killGL(); return; }
     function sh(t, src) { var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }

@@ -9,6 +9,7 @@
   var reduce = mqReduce.matches;
   var saveData = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || ''));
   var hasIO = 'IntersectionObserver' in window;
+  var inapp = root.classList.contains('inapp');
 
   /* ---------- sector portals + background loops ----------
      Loops always play (also with reduced motion / data saver: they are tiny, muted and he wants the site alive).
@@ -20,6 +21,10 @@
   function prepVideo(v) {
     if (v.dataset.ready) return; v.dataset.ready = '1';
     var name = v.getAttribute('data-loop'), k = usePortrait ? 'p' : 'l';
+    if (inapp) {                                       // Facebook/Messenger in-app browser: no autoplay, the poster image stays as a still background
+      v.autoplay = false; v.removeAttribute('autoplay'); v.preload = 'none';
+      v.poster = 'loops/' + name + '-' + k + '.jpg'; v.classList.add('is-ready'); v.parentNode.classList.add('bg-static'); return;
+    }
     v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('autoplay', ''); v.setAttribute('loop', '');
     v.preload = 'auto';
@@ -127,4 +132,17 @@
     new IntersectionObserver(function (en) { coreSeen = en[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(stage);
     if (foot) new IntersectionObserver(function (en) { footSeen = en[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(foot);
   });
+
+  /* ---------- keyboard-safe chat: follow the visual viewport (phones with an on-screen keyboard) ---------- */
+  var vv = window.visualViewport;
+  if (vv) {
+    var vvT = 0;
+    var vvSet = function () {
+      vvT = 0;
+      var b = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      root.style.setProperty('--vvh', Math.round(vv.height) + 'px'); root.style.setProperty('--vvb', b + 'px');
+    };
+    var vvOn = function () { if (!vvT) vvT = requestAnimationFrame(vvSet); };
+    vv.addEventListener('resize', vvOn); vv.addEventListener('scroll', vvOn);
+  }
 })();
