@@ -35,11 +35,12 @@
   function layout() {
     W = stage.clientWidth; H = stage.clientHeight;
     narrow = W < 720; coarse = narrow || window.matchMedia('(pointer: coarse)').matches;
+    stage.style.removeProperty('--core');
     coreR = coreEl.offsetWidth / 2; nodeR = nodeEls[0].offsetWidth / 2;
     if (narrow) {
       var top = copyEl.offsetTop + copyEl.offsetHeight;
       cx = W / 2; cy = top + 26 + coreR;
-      var xs = [0.27, 0.73, 0.27, 0.73, 0.5], y0 = cy + coreR + 74, gap = nodeR * 2 + 62;
+      var xs = [0.27, 0.73, 0.27, 0.73, 0.5], y0 = cy + coreR + 118, gap = nodeR * 2 + 62;
       nodes.forEach(function (n, i) { n.bx = W * xs[i]; n.by = y0 + i * gap; });
       var minH = y0 + (N - 1) * gap + nodeR + 56 + 120;
       stage.style.minHeight = Math.round(minH) + 'px';
@@ -50,6 +51,9 @@
       var copyTop = copyEl.offsetTop, yTop = 22 + nodeR, yBot = copyTop - 16 - nodeR - 40;
       var ry = Math.max(100, Math.min(H * 0.3, (yBot - yTop) / 1.643));
       cx = W / 2; cy = yTop + ry;
+      // short screens: shrink the core so its rings never touch the top sector
+      var maxCoreR = (ry - nodeR - 14) / 1.16;
+      if (coreR > maxCoreR) { coreR = Math.max(70, maxCoreR); stage.style.setProperty('--core', Math.round(coreR * 2) + 'px'); }
       var rx = Math.min(W * 0.37, 560);
       nodes.forEach(function (n, i) {
         var a = ANG[i] * Math.PI / 180;
@@ -64,7 +68,7 @@
   var fctx = filC.getContext('2d'), DPR = 1, fscale = 0.55;
   var gl = null, prog = null, U = {};
   function sizeCanvases() {
-    DPR = Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.6);
+    DPR = lite ? 1 : Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.6);
     filC.width = Math.round(W * DPR); filC.height = Math.round(H * DPR); fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (gl) {
       var s = fscale * (coarse ? 0.62 : 1) * (weak ? 0.75 : 1);
@@ -103,7 +107,7 @@
   }
   function initGL() {
     try { gl = fieldC.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false }); } catch (e) { gl = null; }
-    if (!gl) return;
+    if (!gl) { killGL(); return; }
     function sh(t, src) { var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
     try {
       prog = gl.createProgram();
@@ -114,9 +118,10 @@
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       ['uG', 'uRes', 'uT', 'uCore', 'uE', 'uPtr', 'uPV', 'uPA', 'uRip', 'uNode', 'uNE'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
-    } catch (err) { gl = null; fieldC.style.display = 'none'; if (window.console) console.info('Field shader unavailable, using 2D scene only.'); }
+    } catch (err) { killGL(); if (window.console) console.info('Field shader unavailable, using 2D scene only.'); }
   }
-  fieldC.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; fieldC.style.display = 'none'; });
+  function killGL() { gl = null; fieldC.style.display = 'none'; stage.classList.add('no-gl'); }
+  fieldC.addEventListener('webglcontextlost', function (e) { e.preventDefault(); killGL(); });
 
   var uPos = new Float32Array(10), uNE = new Float32Array(5), uRip = new Float32Array(9);
   function drawField(t) {
@@ -177,15 +182,15 @@
       var cols = ['rgba(224,38,43,', 'rgba(255,150,60,', 'rgba(255,215,122,'];
       for (var s = 0; s < 3; s++) {
         var arr = P[s]; near = Math.max(near, strand(n, s, t, arr));
-        var a = (s === 1 ? 0.55 : 0.28) * (0.7 + heat * 0.9 + near * 1.2);
+        var a = (s === 1 ? 0.62 : 0.3) * (0.75 + heat * 0.9 + near * 1.2 + (narrow ? 0.25 : 0));
         fctx.beginPath(); fctx.moveTo(arr[0], arr[1]);
         for (var k = 1; k <= SEG; k++) fctx.lineTo(arr[k * 2], arr[k * 2 + 1]);
-        fctx.strokeStyle = cols[s] + Math.min(1, a * 0.28) + ')'; fctx.lineWidth = s === 1 ? 7 : 4; fctx.stroke();       // soft glow pass
-        fctx.strokeStyle = cols[s] + Math.min(1, a) + ')'; fctx.lineWidth = s === 1 ? 1.7 : 0.9; fctx.stroke();            // sharp core
+        if (!lite || s === 1) { fctx.strokeStyle = cols[s] + Math.min(1, a * 0.3) + ')'; fctx.lineWidth = s === 1 ? 7 : 4; fctx.stroke(); }       // soft glow pass
+        fctx.strokeStyle = cols[s] + Math.min(1, a) + ')'; fctx.lineWidth = (s === 1 ? 1.7 : 0.9) * (narrow ? 1.35 : 1); fctx.stroke();            // sharp core
       }
       // branches + synapses off the main strand
       var main = P[1];
-      for (var b = 0; b < 4; b++) {
+      for (var b = 0; b < (lite ? 2 : 4); b++) {
         var u = 0.2 + b * 0.18 + 0.03 * Math.sin(t * 0.6 + n.ph + b); at(main, u, tmp);
         var tl = Math.sqrt(tmp.tx * tmp.tx + tmp.ty * tmp.ty) || 1, ang = Math.atan2(tmp.ty, tmp.tx) + (b % 2 ? 1 : -1) * (0.85 + 0.25 * Math.sin(t * 0.8 + b + n.ph));
         var bl = (30 + 18 * (b % 3)) * (0.8 + 0.3 * Math.sin(t * 0.9 + b * 2 + n.ph)) * (narrow ? 0.7 : 1);
@@ -198,15 +203,15 @@
       }
       // pulses travelling along the main strand
       for (var p = n.pulses.length - 1; p >= 0; p--) {
-        var pu = n.pulses[p]; pu.t += pu.v * dt;
+        var pu = n.pulses[p]; pu.t += pu.v * dt * (reduce ? 0.55 : 1);
         if (pu.t >= 1 && pu.v > 0) { n.flash = Math.min(1.2, n.flash + 0.55 * pu.w); n.pulses.splice(p, 1); if (Math.random() < 0.3) spawnPulse(n, false, true); continue; }
         if (pu.t <= 0 && pu.v < 0) { kick = Math.min(1, kick + 0.08); n.pulses.splice(p, 1); continue; }
         var pa = P[pu.s];
         var tail = 0.1 * (pu.v > 0 ? -1 : 1);
         at(pa, Math.max(0, Math.min(1, pu.t)), tmp); at(pa, Math.max(0, Math.min(1, pu.t + tail)), tmp2);
         var g = fctx.createLinearGradient(tmp.x, tmp.y, tmp2.x, tmp2.y); g.addColorStop(0, 'rgba(255,240,200,.95)'); g.addColorStop(1, 'rgba(255,90,40,0)');
-        fctx.strokeStyle = g; fctx.lineWidth = 2.6 * pu.w; fctx.beginPath(); fctx.moveTo(tmp.x, tmp.y); fctx.lineTo(tmp2.x, tmp2.y); fctx.stroke();
-        var hr = 11 * pu.w; fctx.drawImage(SPR, tmp.x - hr, tmp.y - hr, hr * 2, hr * 2);
+        fctx.strokeStyle = g; fctx.lineWidth = 2.6 * pu.w * (narrow ? 1.4 : 1); fctx.beginPath(); fctx.moveTo(tmp.x, tmp.y); fctx.lineTo(tmp2.x, tmp2.y); fctx.stroke();
+        var hr = 11 * pu.w * (narrow ? 1.35 : 1); fctx.drawImage(SPR, tmp.x - hr, tmp.y - hr, hr * 2, hr * 2);
       }
       // node ring
       var rr = nodeR * 1.2 + n.flash * nodeR * 0.35, ra = 0.2 + heat * 0.5;
@@ -285,14 +290,25 @@
   coreEl.addEventListener('click', function () { kick = 1; ripple(cx, cy); doc.dispatchEvent(new CustomEvent('core:open')); });
   doc.addEventListener('core:talk', function (e) { talkTarget = e.detail ? 1 : 0; if (e.detail) kick = Math.max(kick, 0.5); });
 
-  /* ---------------- frame loop ---------------- */
-  var visible = true, raf = 0, last = 0, t0 = performance.now(), ema = 16.7, slowFrames = 0, tier = 0;
+  /* ---------------- frame loop ----------------
+     The 2D filaments + pulses always run (also on old phones and with reduced motion, just calmer).
+     The WebGL plasma is a bonus layer: phones draw it every 2nd frame, and if the device can't keep up
+     it is switched off and a light CSS glow takes its place, so the links never freeze. */
+  var visible = true, raf = 0, last = 0, t0 = performance.now(), ema = 16.7, slowFrames = 0, tier = 0, lite = false, fcount = 0, sim = 0, lastDraw = 0, bootAt = performance.now();
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    var dtm = last ? Math.min(now - last, 60) : 16.7; last = now; var dt = dtm / 1000, t = (now - t0) / 1000;
-    ema += (dtm - ema) * 0.05;
-    if (ema > 30 && ++slowFrames > 90 && tier < 2) { tier++; slowFrames = 0; fscale *= 0.72; SEGdrop(); sizeCanvases(); }
-    update(dt, t); render(t, dt);
+    var minGap = reduce ? 40 : (coarse || weak ? 31 : 0);                  // ~25 fps calm mode, ~30 fps on phones
+    if (minGap && lastDraw && now - lastDraw < minGap - 2) return;
+    var dtm = last ? Math.min(now - last, 80) : 16.7; last = now; lastDraw = now;
+    var dt = dtm / 1000; sim += dt * (reduce ? 0.45 : 1); var t = sim + 3;
+    ema += (dtm - ema) * 0.06; fcount++;
+    if (now - bootAt > 2500 && ema > Math.max(46, minGap * 1.45) && ++slowFrames > 40) {
+      slowFrames = 0;
+      if (gl) { killGL(); tier = 1; } else if (!lite) { lite = true; DPR = 1; sizeCanvases(); }
+    }
+    update(dt, t);
+    if (gl && (!(coarse || weak) || fcount % 2 === 0)) drawField(t);
+    drawFilaments(t, dt);
   }
   function SEGdrop() { /* old devices: fewer pulses are enough; geometry stays */ }
   function update(dt, t) {
@@ -312,7 +328,7 @@
       var target = Math.max(n.hover ? 1 : 0, near * 0.9); n.e += (target - n.e) * Math.min(1, dt * 6);
       n.flash = Math.max(0, n.flash - dt * 1.3);
       n.timer -= dt * (1 + n.e * 2.5 + talk);
-      if (n.timer <= 0) { n.timer = 1.6 + Math.random() * 2.2; if (!reduce) spawnPulse(n, false, false); }
+      if (n.timer <= 0) { n.timer = (reduce ? 2.6 : (narrow ? 1.0 : 1.6)) + Math.random() * (reduce ? 2.4 : 2.0); spawnPulse(n, false, false); }
       n.el.style.transform = 'translate3d(' + (n.x - nodeR).toFixed(1) + 'px,' + (n.y - nodeR).toFixed(1) + 'px,0)';
       any = Math.max(any, n.e);
     });
@@ -323,12 +339,12 @@
   function render(t, dt) { drawField(t); drawFilaments(t, dt); }
 
   function frameStatic() { update(0.016, 3.1); nodes.forEach(function (n) { n.timer = 99; }); render(3.1, 0); }
-  function start() { if (!raf && !reduce && visible && !doc.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  function start() { if (!raf && visible && !doc.hidden) { last = 0; lastDraw = 0; raf = requestAnimationFrame(frame); } }
   function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); else stop(); }, { rootMargin: '60px' }).observe(stage);
   doc.addEventListener('visibilitychange', function () { if (doc.hidden) stop(); else start(); });
-  var rzT; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { layout(); if (reduce) frameStatic(); }, 120); });
-  if (mqReduce.addEventListener) mqReduce.addEventListener('change', function () { reduce = mqReduce.matches; if (reduce) { stop(); frameStatic(); } else start(); });
+  var rzT; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { layout(); }, 120); });
+  if (mqReduce.addEventListener) mqReduce.addEventListener('change', function () { reduce = mqReduce.matches; });
 
   /* ---------------- title: letters arrive one by one ---------------- */
   (function () {
@@ -347,7 +363,7 @@
 
   /* ---------------- boot ---------------- */
   layout(); initGL(); sizeCanvases(); layout();
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { layout(); if (reduce) frameStatic(); });
-  window.addEventListener('load', function () { layout(); if (reduce) frameStatic(); });
-  if (reduce) frameStatic(); else start();
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { layout(); });
+  window.addEventListener('load', function () { layout(); });
+  update(0.016, 3); render(3, 0); start();
 })();
