@@ -512,3 +512,30 @@ html:not(.js) .car-btn, html:not(.js) .car-ui, html:not(.js) .car-progress { dis
 .service:active, .step:active { transform: scale(.985); }
 .more a { display: inline-block; padding: 10px 4px; min-height: 44px; }
 .brand { min-height: 44px; min-width: 44px; justify-content: center; }
+
+/* ---------- inquiry form (contact section) ---------- */
+.inquiry-form { max-width: 620px; margin: var(--s-5) auto 0; text-align: left; display: grid; gap: var(--s-3); }
+.inq-row { display: grid; gap: var(--s-3); }
+@media (min-width: 600px) { .inq-row { grid-template-columns: 1fr 1fr; } }
+.inquiry-form label { display: grid; gap: 6px; font: 800 14px/1.2 var(--font-display, inherit); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-hi); }
+.inquiry-form input[type="text"], .inquiry-form textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; background: #120a10; border: 1px solid rgba(217, 164, 65, .5); color: var(--ink); font: 16px/1.4 var(--font-body, inherit); text-transform: none; letter-spacing: normal; }
+.inquiry-form textarea { resize: vertical; min-height: 110px; }
+.inquiry-form input[type="text"]:focus, .inquiry-form textarea:focus { outline: none; border-color: var(--gold-hi); box-shadow: 0 0 12px rgba(255, 215, 122, .4); }
+.inquiry-form .btn { justify-self: center; margin-top: var(--s-2); cursor: pointer; }
+.inquiry-form .btn[disabled] { opacity: .6; cursor: progress; }
+.inq-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.inq-status { margin: 0; min-height: 1.4em; text-align: center; font-weight: 700; }
+.inq-status.is-ok { color: #7ee08a; }
+.inq-status.is-err { color: #ff8a80; }
+.inq-or { margin: var(--s-3) 0 var(--s-4) !important; text-align: center; color: var(--muted); }
+.chat-link { background: none; border: 0; padding: 6px 4px; cursor: pointer; color: var(--gold-hi); font: inherit; text-decoration: underline; }
+.contact-block .inquiry-form + .inq-or + .contact-actions { margin-top: var(--s-2); }
+
+/* ---------- chat lead form ---------- */
+.lead-form { display: grid; gap: 8px; margin-top: 8px; }
+.lead-form input { width: 100%; box-sizing: border-box; height: 42px; padding: 0 12px; border-radius: 8px; background: #1a1018; border: 1px solid rgba(217, 164, 65, .45); color: var(--ink); font: 16px var(--font-body, inherit); }
+.lead-form input:focus { outline: none; border-color: var(--gold-hi); }
+.lead-form button { min-height: 42px; border-radius: 8px; border: 2px solid #ffe9b8; cursor: pointer; color: #1a1004; font: 900 16px/1 var(--font-display, inherit); letter-spacing: .1em; text-transform: uppercase; background: linear-gradient(180deg, #ffe29a, #c8912f); }
+.lead-form button[disabled] { opacity: .6; }
+.lead-form .lead-err { margin: 0; color: #ff8a80; font-size: 13px; }
+.chat-link { appearance: none; -webkit-appearance: none; border: 0 !important; box-shadow: none; }
