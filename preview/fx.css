@@ -1,0 +1,134 @@
+/* Artifact.AI Studio – PREVIEW design layer (comic style kept, more life + image transitions).
+   Loaded after ../style.css. Vanilla CSS, no libraries. */
+
+/* ---------- comic section cuts + slogan band ---------- */
+.fx-cut { position: relative; z-index: 6; height: 64px; margin: -32px 0; overflow: hidden; pointer-events: none; }
+.fx-cut::before { content: ""; position: absolute; left: -4%; right: -4%; top: 17px; height: 30px; transform: rotate(-1.6deg);
+  background: radial-gradient(circle, rgba(255, 215, 122, .5) 1.2px, transparent 1.7px) 0 0 / 8px 8px, linear-gradient(180deg, #13070c, #0b0306);
+  border-top: 4px solid var(--gold-hi); border-bottom: 4px solid var(--red-hot);
+  box-shadow: 0 -3px 0 var(--ink-dark), 0 3px 0 var(--ink-dark), 0 0 22px rgba(224, 38, 43, .55); }
+.fx-cut::after { content: ""; position: absolute; left: 50%; top: 5px; width: 54px; height: 54px; margin-left: -27px; transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffe29a, #d9a441); border: 4px solid var(--ink-dark); box-shadow: 4px 4px 0 var(--ink-dark), 0 0 22px rgba(255, 190, 80, .7); }
+
+.fx-band { position: relative; z-index: 6; height: 76px; margin: -38px 0; overflow: hidden; pointer-events: none; }
+.fx-band-track { position: absolute; left: 0; top: 12px; display: flex; align-items: center; gap: 26px; width: max-content; padding: 8px 0 6px;
+  background: linear-gradient(180deg, #ff3b30, #a3121a); border-top: 4px solid var(--ink-dark); border-bottom: 4px solid var(--ink-dark);
+  box-shadow: 0 5px 0 var(--ink-dark), 0 0 26px rgba(224, 38, 43, .7); transform: rotate(-1.4deg) translateX(0); transform-origin: 0 50%;
+  animation: fxBand 26s linear infinite; }
+.fx-band-track span { font: 400 30px/1 var(--font-comic); letter-spacing: .08em; color: #ffe29a; white-space: nowrap; text-shadow: var(--outline), 3px 3px 0 var(--ink-dark); }
+.fx-band-track i { font-style: normal; font-size: 22px; color: #fff; text-shadow: 2px 2px 0 var(--ink-dark); }
+@keyframes fxBand { from { transform: rotate(-1.4deg) translateX(0); } to { transform: rotate(-1.4deg) translateX(-50%); } }
+
+/* sector captions as comic caption boxes */
+.eyebrow span:first-child { padding: 5px 10px 4px; color: #1a0604; background: linear-gradient(180deg, #ffe29a, #d9a441); border: 3px solid var(--ink-dark);
+  box-shadow: 3px 3px 0 var(--ink-dark); transform: rotate(-2deg); letter-spacing: .22em; }
+/* comic panel frames: hard ink offset, cut corner */
+.card, .frame, .step, .contact-block { box-shadow: 6px 7px 0 rgba(11, 3, 6, .9), 0 0 30px rgba(224, 38, 43, .28); }
+.services-grid .card { border: 3px solid rgba(255, 215, 122, .55); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); box-shadow: inset 0 0 40px rgba(224, 38, 43, .12); }
+.services-grid .card::after { content: ""; position: absolute; right: -2px; top: -2px; width: 31px; height: 31px; background: linear-gradient(225deg, var(--gold-hi) 0 50%, transparent 50%); pointer-events: none; }
+.services-grid .card { position: relative; }
+
+/* hero: rune ring around the core (fantasy) + slow light sweep */
+.fx-runes { position: absolute; z-index: 4; left: var(--cx); top: var(--cy); width: calc(var(--core) * 1.95); height: calc(var(--core) * 1.95); margin: calc(var(--core) * -.975) 0 0 calc(var(--core) * -.975);
+  border-radius: 50%; pointer-events: none; animation: fxSpin 46s linear infinite; opacity: .85;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 215, 122, .95) 0 1.2deg, transparent 1.2deg 7.5deg), repeating-conic-gradient(from 3deg, rgba(255, 59, 48, .9) 0 4deg, transparent 4deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 87%, #000 93%, transparent 94%, transparent 96%, #000 97%, #000 99%, transparent 100%);
+          mask: radial-gradient(closest-side, transparent 86%, #000 87%, #000 93%, transparent 94%, transparent 96%, #000 97%, #000 99%, transparent 100%); }
+.fx-runes::after { content: ""; position: absolute; inset: -9%; border-radius: 50%; border: 2px dashed rgba(255, 215, 122, .45); animation: fxSpin 30s linear infinite reverse; }
+@keyframes fxSpin { to { transform: rotate(360deg); } }
+.landing::before { content: ""; position: absolute; z-index: 3; top: -20%; bottom: -20%; left: -40%; width: 30%; pointer-events: none; transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 122, .09), rgba(255, 255, 255, .12), rgba(255, 215, 122, .09), transparent); animation: fxSweep 9s ease-in-out infinite; }
+@keyframes fxSweep { 0%, 15% { left: -40%; } 60%, 100% { left: 130%; } }
+.hero-title { animation: fxPower 6s ease-in-out infinite; }
+@keyframes fxPower { 0%, 100% { filter: none; } 48% { filter: none; } 50% { filter: brightness(1.35) drop-shadow(0 0 18px rgba(255, 180, 80, .9)); } 53% { filter: none; } }
+
+/* living embers over the page */
+.fx-embers { position: fixed; inset: 0; z-index: 26; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+
+/* gallery: zoom on hover, tap-to-enlarge badge */
+.slide.is-active img { cursor: zoom-in; }
+@media (hover: hover) { .slide.is-active:hover img { transform: scale(1.045); } }
+.fx-gal .slide { transition-duration: .4s, .3s; transition-delay: .2s; }
+.fx-zoom { position: absolute; z-index: 6; right: 14px; top: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 5px; cursor: pointer;
+  font: 400 18px/1 var(--font-comic); letter-spacing: .07em; color: #1a0604; background: linear-gradient(180deg, #ffe29a, #d9a441);
+  border: 3px solid var(--ink-dark); border-radius: 18px; box-shadow: 3px 4px 0 var(--ink-dark); transform: rotate(2deg); }
+.fx-zoom svg { width: 16px; height: 16px; }
+
+/* ---------- lightbox ---------- */
+.fx-lb { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(60, 8, 14, .92), rgba(5, 2, 4, .97) 70%); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s; touch-action: none; }
+.fx-lb.is-open { opacity: 1; visibility: visible; transition: opacity .25s; }
+.fx-lb-frame { position: relative; width: min(94vw, 980px); height: min(78vh, 860px); overflow: hidden; border: 4px solid var(--ink-dark); outline: 3px solid var(--gold-hi);
+  border-radius: 6px; background: #070308; box-shadow: 8px 9px 0 var(--ink-dark), 0 0 50px rgba(224, 38, 43, .55); }
+.fx-lb-frame img { width: 100%; height: 100%; object-fit: contain; }
+.fx-lb-cap { max-width: 900px; margin: 0; text-align: center; color: var(--ink); font-size: 16px; text-shadow: 0 2px 8px #000; }
+.fx-lb-count { font: 400 22px/1 var(--font-comic); letter-spacing: .12em; color: var(--gold-hi); text-shadow: var(--outline); }
+.fx-lb-btn { position: absolute; z-index: 3; width: 58px; height: 58px; display: grid; place-items: center; cursor: pointer; color: #1a0604; background: linear-gradient(180deg, #ffe29a, #d9a441);
+  border: 3px solid var(--ink-dark); border-radius: 50%; box-shadow: 3px 4px 0 var(--ink-dark); font: 400 30px/1 var(--font-comic); -webkit-tap-highlight-color: transparent; }
+.fx-lb-btn svg { width: 26px; height: 26px; }
+.fx-lb-prev { left: 14px; top: 50%; margin-top: -29px; } .fx-lb-next { right: 14px; top: 50%; margin-top: -29px; }
+.fx-lb-close { right: 14px; top: 14px; background: linear-gradient(180deg, #ff3b30, #a3121a); color: #fff; }
+html.fx-lock, html.fx-lock body { overflow: hidden; }
+
+/* ---------- image transitions (shared overlay) ---------- */
+.fx-ov { position: absolute; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; contain: strict; }
+.fx-ov.fx-instant, .fx-ov.fx-instant * { transition: none !important; }
+.fx-sfx { position: absolute; left: 50%; top: 50%; z-index: 5; font: 400 clamp(40px, 9vw, 92px)/1 var(--font-comic); letter-spacing: .04em; color: #ffe29a; white-space: nowrap;
+  text-shadow: var(--outline), 5px 6px 0 #b3121b, 7px 9px 0 var(--ink-dark); transform: translate(-50%, -50%) rotate(-8deg) scale(0); opacity: 0; }
+.is-shut .fx-sfx { animation: fxSfx .42s cubic-bezier(.2, 1.6, .4, 1) forwards; }
+@keyframes fxSfx { 0% { transform: translate(-50%, -50%) rotate(-8deg) scale(.2); opacity: 0; } 35% { opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); opacity: 1; } }
+.is-out .fx-sfx { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.4); transition: opacity .2s, transform .25s; }
+
+/* a) blast doors */
+.fx-door { position: absolute; top: 0; bottom: 0; width: 50.6%; will-change: transform; transition: transform .26s cubic-bezier(.75, 0, .95, .45);
+  background:
+    radial-gradient(circle at 14px 14px, #c9d0d8 0 2.6px, #1b1d21 3.4px, transparent 4.4px) 0 0 / 46px 64px,
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .45) 0 3px, rgba(255, 255, 255, .06) 3px 4px, transparent 4px 64px),
+    linear-gradient(90deg, #23262c, #6b737d 38%, #9aa3ad 50%, #4a5058 62%, #1d2024);
+  border: 4px solid var(--ink-dark); }
+.fx-door::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30px; border-left: 3px solid var(--ink-dark); border-right: 3px solid var(--ink-dark);
+  background: repeating-linear-gradient(-45deg, #ffd200 0 14px, #121212 14px 28px); }
+.fx-door::before { content: ""; position: absolute; left: 18%; right: 18%; top: 50%; height: 16%; margin-top: -8%; border: 3px solid var(--ink-dark); border-radius: 6px;
+  background: linear-gradient(180deg, #3a3f46, #15171a); box-shadow: inset 0 0 14px rgba(255, 60, 40, .55); }
+.fx-door.l { left: 0; transform: translate3d(-102%, 0, 0); } .fx-door.l::after { right: 0; }
+.fx-door.r { right: 0; transform: translate3d(102%, 0, 0); } .fx-door.r::after { left: 0; }
+.is-shut .fx-door { transform: translate3d(0, 0, 0); }
+.is-out .fx-door { transition: transform .32s cubic-bezier(.2, .7, .25, 1); }
+.fx-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; z-index: 2; opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff3c4, #ff7a2f, transparent); box-shadow: 0 0 26px 8px rgba(255, 140, 50, .9); }
+.is-shut .fx-seam { animation: fxSeam .3s ease-out forwards; }
+@keyframes fxSeam { 0% { opacity: 1; transform: scaleX(2.4); } 100% { opacity: .55; transform: none; } }
+.is-shut.fx-doors { animation: fxShake .2s steps(2) 1; }
+@keyframes fxShake { 0% { transform: translate(5px, -3px); } 25% { transform: translate(-6px, 3px); } 50% { transform: translate(4px, 2px); } 75% { transform: translate(-3px, -2px); } 100% { transform: none; } }
+.fx-spark { position: absolute; left: 50%; top: 50%; z-index: 3; width: 10px; height: 10px; margin: -5px; border-radius: 50%; opacity: 0; background: #fff6d0;
+  box-shadow: 0 0 20px 8px #ffb347, 34px -22px 0 -2px #ffd77a, -30px 26px 0 -2px #ffd77a, 46px 30px 0 -3px #ff7a2f, -44px -34px 0 -3px #ff7a2f, 12px 52px 0 -3px #fff, -16px -56px 0 -3px #fff; }
+.is-shut .fx-spark { animation: fxSpark .38s ease-out forwards; }
+@keyframes fxSpark { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.4); } }
+
+/* b) living black matter (canvas) */
+.fx-goo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* c) comic panel shatter */
+.fx-shard { position: absolute; inset: 0; will-change: transform, opacity; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 70, 50, .55) 1.6px, transparent 2.2px) 0 0 / 10px 10px, linear-gradient(135deg, #2a060b, #0b0306 60%, #3a0a10);
+  transform: translate3d(var(--ix), var(--iy), 0) rotate(var(--ir)) scale(.7); transition: transform .26s cubic-bezier(.6, 0, .9, .5) var(--d), opacity .18s linear var(--d); }
+.is-shut .fx-shard { opacity: 1; transform: none; }
+.is-out .fx-shard { opacity: 0; transform: translate3d(var(--ox), var(--oy), 0) rotate(var(--or)) scale(.85); transition: transform .34s cubic-bezier(.2, .6, .3, 1) var(--d), opacity .3s ease-in var(--d); }
+.fx-cracks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0; }
+.is-shut .fx-cracks { animation: fxSeam .3s ease-out forwards; }
+
+/* d) ink burst */
+.fx-ink svg { position: absolute; left: 50%; top: 50%; will-change: transform; transform: translate(-50%, -50%) rotate(-30deg) scale(.04); transition: transform .28s cubic-bezier(.5, 0, .9, .6); }
+.is-shut.fx-ink svg { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+.is-out.fx-ink svg { transform: translate(-50%, -50%) rotate(40deg) scale(0); transition: transform .34s cubic-bezier(.4, 0, .2, 1); }
+
+/* reduced motion: a quick, calm crossfade only */
+.fx-fade { background: #07040a; opacity: 0; transition: opacity .12s linear; }
+.fx-fade.is-shut { opacity: .75; } .fx-fade.is-out { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-band-track, .fx-runes, .fx-runes::after, .landing::before, .hero-title { animation: none !important; }
+  .fx-embers { display: none; }
+  .fx-gal .slide { transition-delay: 0s; }
+  .slide.is-active:hover img { transform: none; }
+}
