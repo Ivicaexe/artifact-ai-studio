@@ -1,5 +1,5 @@
 /* Artifact.AI Studio v2 — scripted assistant that lives in the core logo.
-   No AI service: fixed answers + simple keyword matching. English only.
+   No AI service: fixed answers + simple keyword matching. Replies in the visitor's site language (lang.js, 10 languages).
    It only talks about Artifact.AI Studio and never states a price or a date.
    Inquiries (site form + chat leads) are sent to the studio by email via Web3Forms. */
 
@@ -18,30 +18,33 @@ const PHONE = "+381659055000";
   var MAIL = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(SUBJECT);
   var DIGITS = String(PHONE || '').replace(/\D/g, '');
   var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var I18N = window.ArtifactI18n || null;
+  function T(k, vars) { return I18N ? I18N.t(k, vars) : k; }
 
   /* ---------- the knowledge (only facts that are already on the site) ---------- */
   var QUICK = [
-    { id: 'about', label: 'What do you make?' },
-    { id: 'order', label: 'Order a custom video' },
-    { id: 'web', label: 'Websites & online presence' },
-    { id: 'process', label: 'How does it work?' },
-    { id: 'format', label: 'Formats' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'about', label: 'q.about' },
+    { id: 'order', label: 'q.order' },
+    { id: 'web', label: 'q.web' },
+    { id: 'process', label: 'q.process' },
+    { id: 'format', label: 'q.format' },
+    { id: 'contact', label: 'q.contact' }
   ];
+  /* text keys live in lang.js (one dictionary per language) */
   var A = {
-    greet: { t: ['Hello, and welcome to Artifact.AI Studio! I\u2019m Artifact, the studio\u2019s automated assistant. I\u2019ll be happy to tell you about our custom AI videos, battles and transformations, websites and online presence, or how to start a project.'] },
-    about: { t: ['Artifact.AI Studio creates custom AI videos and visuals, made to order for brands, businesses and creators.', 'Short-form clips for social media, logo and brand animations, product and ad visuals, characters and mascots, music-video and event visuals, custom battles and transformations, and image design \u2013 in whatever style your project needs.'], acts: [{ k: 'go', href: '#services', label: 'See all services' }, { k: 'go', href: '#battles', label: 'See our work' }] },
-    order: { t: ['Tell us what you need: the idea, where it will be posted and any style or examples you like.', 'We create it, refine it with you, and you get ready-to-use files. You\u2019ll receive a personal offer directly from the studio.'], acts: ['email', 'phone', { k: 'go', href: '#how', label: 'How it works' }] },
-    process: { t: ['1. Tell us what you need. 2. We create and refine it with you. 3. You get ready-to-use files, in the formats you need.'], acts: ['email', 'phone'] },
-    price: { t: ['Thank you for your interest! Every project is different, so the studio sends you a personal offer directly.', 'Please leave your name and a contact below, and your request will be passed on right away.'], acts: ['email', 'phone'] },
-    web: { t: ['We also deliver websites and complete online presence: custom website design and build, Google Business Profile setup, social media profile setup and branding, ad campaigns, and concept development for your idea.', 'Example: this very website you are on now.'], acts: [{ k: 'lead', label: 'Request a website' }, { k: 'go', href: '#services', label: 'See all services' }] },
-    timing: { t: ['Timing depends on the project, so I can\u2019t promise dates here.', 'Mention your deadline when you get in touch and it will be agreed directly.'], acts: ['email', 'phone'] },
-    format: { t: ['Vertical 9:16, ready to post on TikTok, Reels and Shorts. Horizontal (16:9) for YouTube, websites and screens is available on request.', 'Just say where the video will be used and you\u2019ll get the right format.'], acts: ['email', 'phone'] },
-    watch: { t: ['You can see examples right here on the site, and more work on YouTube, Facebook and TikTok.'], acts: [{ k: 'go', href: '#battles', label: 'See our work' }, { k: 'ext', href: 'https://youtube.com/@artifact.aistudio-u9i', label: 'YouTube' }, { k: 'ext', href: 'https://www.facebook.com/MIaipro', label: 'Facebook' }, { k: 'ext', href: 'https://www.tiktok.com/@sectorcore', label: 'TikTok' }] },
-    contact: { t: ['With pleasure. You can reach the studio directly by email, phone, WhatsApp or Viber, or leave your name and a contact below and we\u2019ll get back to you.'], acts: ['email', 'phone'] },
-    thanks: { t: ['You\u2019re very welcome! Whenever you\u2019re ready, I\u2019m here to help with your project.'], acts: ['email', 'phone'] },
-    bye: { t: ['Thank you for visiting Artifact.AI Studio. Whenever you have an idea, we\u2019ll be glad to hear from you.'], acts: ['email'] },
-    unknown: { t: ['Thank you for your message \u2013 I can only help with Artifact.AI Studio topics, such as our AI videos, battles and transformations, websites and online presence, or how to get in touch. Please choose one of the questions below.'] }
+    greet: { t: ['a.greet'] },
+    about: { t: ['a.about1', 'a.about2'], acts: [{ k: 'go', href: '#services', label: 'act.services' }, { k: 'go', href: '#battles', label: 'act.work' }] },
+    order: { t: ['a.order1', 'a.order2'], acts: ['email', 'phone', { k: 'go', href: '#how', label: 'act.how' }] },
+    process: { t: ['a.process'], acts: ['email', 'phone'] },
+    price: { t: ['a.price1', 'a.price2'], acts: ['email', 'phone'] },
+    web: { t: ['a.web1', 'a.web2'], acts: [{ k: 'lead', label: 'act.reqweb' }, { k: 'go', href: '#services', label: 'act.services' }] },
+    timing: { t: ['a.timing1', 'a.timing2'], acts: ['email', 'phone'] },
+    format: { t: ['a.format1', 'a.format2'], acts: ['email', 'phone'] },
+    watch: { t: ['a.watch'], acts: [{ k: 'go', href: '#battles', label: 'act.work' }, { k: 'ext', href: 'https://youtube.com/@artifact.aistudio-u9i', label: 'YouTube' }, { k: 'ext', href: 'https://www.facebook.com/MIaipro', label: 'Facebook' }, { k: 'ext', href: 'https://www.tiktok.com/@sectorcore', label: 'TikTok' }] },
+    contact: { t: ['a.contact'], acts: ['email', 'phone'] },
+    thanks: { t: ['a.thanks'], acts: ['email', 'phone'] },
+    bye: { t: ['a.bye'], acts: ['email'] },
+    unknown: { t: ['a.unknown'] }
   };
 
   var KW = {
@@ -58,14 +61,30 @@ const PHONE = "+381659055000";
     bye: { 'bye': 4, 'goodbye': 4, 'see you': 3, 'later': 1 },
     greet: { 'hi': 2, 'hello': 3, 'hey': 3, 'yo': 2, 'good morning': 3, 'good evening': 3 }
   };
-  function norm(s) { return ' ' + String(s).toLowerCase().replace(/[^a-z0-9\u0101:$\-\/ ]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+  function norm(s) { return I18N ? I18N.norm(s) : ' ' + String(s).toLowerCase().replace(/[^a-z0-9\u0101:$\-\/ ]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+  function needle(w) {
+    if (w.charAt(0) === '=') return ' ' + norm(w.slice(1)).trim() + ' ';
+    w = norm(w).trim();
+    return /^[\p{L}\p{N}]{1,3}$/u.test(w) ? ' ' + w + ' ' : (w.length > 3 ? w : ' ' + w);
+  }
+  /* English keywords above + the keywords of all 10 languages from lang.js (anyone may type in any language) */
+  var NEEDLES = {};
+  Object.keys(KW).forEach(function (k) { NEEDLES[k] = Object.keys(KW[k]).map(function (w) { return [needle(w), KW[k][w]]; }); });
+  if (I18N && I18N.kw) Object.keys(I18N.kw).forEach(function (l) {
+    Object.keys(I18N.kw[l]).forEach(function (k) {
+      if (!NEEDLES[k]) NEEDLES[k] = [];
+      I18N.kw[l][k].split('|').forEach(function (w) {
+        if (!w) return;
+        var n = needle(w), wt = (k === 'price' || w.indexOf(' ') !== -1) ? 4 : 3;
+        for (var i = 0; i < NEEDLES[k].length; i++) if (NEEDLES[k][i][0] === n) { NEEDLES[k][i][1] = Math.max(NEEDLES[k][i][1], wt); return; } /* same word in several languages counts once */
+        NEEDLES[k].push([n, wt]);
+      });
+    });
+  });
   function intent(text) {
     var s = norm(text), best = null, top = 0;
-    Object.keys(KW).forEach(function (k) {
-      var sc = 0; Object.keys(KW[k]).forEach(function (w) {
-        var needle = /^[a-z]{1,3}$/.test(w) ? ' ' + w + ' ' : (w.length > 3 ? w : ' ' + w);
-        if (s.indexOf(needle) !== -1) sc += KW[k][w];
-      });
+    Object.keys(NEEDLES).forEach(function (k) {
+      var sc = 0; NEEDLES[k].forEach(function (p) { if (s.indexOf(p[0]) !== -1) sc += p[1]; });
       if (sc > top) { top = sc; best = k; }
     });
     return top >= 2 ? best : 'unknown';
@@ -73,23 +92,23 @@ const PHONE = "+381659055000";
 
   /* ---------- DOM ---------- */
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  var fab = el('button', 'chat-fab is-away'); fab.type = 'button'; fab.setAttribute('aria-label', 'Open the Artifact.AI Studio assistant'); fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-expanded', 'false');
+  var fab = el('button', 'chat-fab is-away'); fab.type = 'button'; fab.setAttribute('aria-label', T('c.fab')); fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-expanded', 'false');
   var fi = el('img'); fi.src = 'logo.png'; fi.alt = ''; fi.width = 68; fi.height = 71; fab.appendChild(fi);
-  var fb = el('span', 'fab-badge'); fb.setAttribute('aria-hidden', 'true'); fb.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><b>Ask</b>'; fab.appendChild(fb);
+  var fb = el('span', 'fab-badge'); fb.setAttribute('aria-hidden', 'true'); fb.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><b></b>'; fb.querySelector('b').textContent = T('c.ask'); fab.appendChild(fb);
 
-  var panel = el('div', 'chat-panel'); panel.id = 'chat-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Artifact.AI Studio assistant'); panel.tabIndex = -1;
+  var panel = el('div', 'chat-panel'); panel.id = 'chat-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', T('c.panel')); panel.tabIndex = -1;
   var head = el('div', 'chat-head'); var hi = el('img'); hi.src = 'logo-64.png'; hi.alt = ''; hi.width = 38; hi.height = 38;
-  var ht = el('div', 'grow'); ht.appendChild(el('b', null, 'Ask Artifact')); ht.appendChild(el('small', null, 'Automated assistant \u00b7 Artifact.AI Studio'));
-  var close = el('button', 'chat-close', '\u00d7'); close.type = 'button'; close.setAttribute('aria-label', 'Close chat');
+  var ht = el('div', 'grow'); var htB = el('b', null, T('c.head')), htS = el('small', null, T('c.sub')); ht.appendChild(htB); ht.appendChild(htS);
+  var close = el('button', 'chat-close', '\u00d7'); close.type = 'button'; close.setAttribute('aria-label', T('c.close'));
   head.appendChild(hi); head.appendChild(ht); head.appendChild(close);
   var log = el('div', 'chat-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite');
-  var quick = el('div', 'chat-quick'); quick.setAttribute('aria-label', 'Quick questions');
+  var quick = el('div', 'chat-quick'); quick.setAttribute('aria-label', T('c.quick'));
   var form = el('form', 'chat-form'); form.setAttribute('autocomplete', 'off');
-  var input = el('input'); input.type = 'text'; input.placeholder = 'Ask about a custom video\u2026'; input.maxLength = 160; input.setAttribute('aria-label', 'Your question'); input.enterKeyHint = 'send';
-  var send = el('button'); send.type = 'submit'; send.setAttribute('aria-label', 'Send');
+  var input = el('input'); input.type = 'text'; input.placeholder = T('c.ph'); input.maxLength = 160; input.setAttribute('aria-label', T('c.input')); input.enterKeyHint = 'send';
+  var send = el('button'); send.type = 'submit'; send.setAttribute('aria-label', T('c.send'));
   send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21.5 12 3 3.5l.02 6.5L15 12 3.02 14z"/></svg>';
   form.appendChild(input); form.appendChild(send);
-  var note = el('p', 'chat-note', 'Automated assistant \u2013 offers are sent personally by the studio.');
+  var note = el('p', 'chat-note', T('c.note'));
   panel.appendChild(head); panel.appendChild(log); panel.appendChild(quick); panel.appendChild(form); panel.appendChild(note);
   doc.body.appendChild(panel); doc.body.appendChild(fab);
 
@@ -99,37 +118,39 @@ const PHONE = "+381659055000";
   function scrollLog() { log.scrollTop = log.scrollHeight; }
   function addUser(text) { var m = el('div', 'msg user', text); log.appendChild(m); scrollLog(); }
   function actionNode(a) {
-    if (a === 'email') { var m = el('a', 'act act-email', '\u2709 Email us'); m.href = MAIL; return [m]; }
+    if (a === 'email') { var m = el('a', 'act act-email', '\u2709 ' + T('f.email')); m.href = MAIL; return [m]; }
     if (a === 'phone') {
       if (!DIGITS) return [];
-      var tel = el('a', 'act act-phone', '\u260e Call'); tel.href = 'tel:' + (String(PHONE).trim().charAt(0) === '+' ? '+' : '') + DIGITS;
+      var tel = el('a', 'act act-phone', '\u260e ' + T('act.call')); tel.href = 'tel:' + (String(PHONE).trim().charAt(0) === '+' ? '+' : '') + DIGITS;
       var wa = el('a', 'act act-wa', 'WhatsApp'); wa.href = 'https://wa.me/' + DIGITS; wa.target = '_blank'; wa.rel = 'noopener';
       var vb = el('a', 'act act-viber', 'Viber'); vb.href = 'viber://chat?number=%2B' + DIGITS;
       return [tel, wa, vb];
     }
-    if (a.k === 'lead') { var lb = el('button', 'act act-link', a.label); lb.type = 'button'; lb.addEventListener('click', function () { startLead(['Great! Please leave your name and a contact below, and tell us briefly what you need. Your request goes straight to the studio.'], 'Websites & online presence'); }); return [lb]; }
-    var n = el('a', 'act act-link', a.label); n.href = a.href;
+    if (a.k === 'lead') { var lb = el('button', 'act act-link', T(a.label)); lb.type = 'button'; lb.addEventListener('click', function () { startLead([T('lead.web')], 'Websites & online presence'); }); return [lb]; }
+    var n = el('a', 'act act-link', T(a.label)); n.href = a.href;
     if (a.k === 'ext') { n.target = '_blank'; n.rel = 'noopener'; } else n.addEventListener('click', function () { if (window.innerWidth < 720) setTimeout(closePanel, 150); });
     return [n];
   }
   function addBot(key) {
     var ans = A[key] || A.unknown, m = el('div', 'msg bot');
-    ans.t.forEach(function (p) { m.appendChild(el('p', null, p)); });
+    ans.t.forEach(function (p) { m.appendChild(el('p', null, T(p))); });
     if (ans.acts) { var box = el('div', 'acts'); ans.acts.forEach(function (a) { actionNode(a).forEach(function (n) { box.appendChild(n); }); }); if (box.childNodes.length) m.appendChild(box); }
     log.appendChild(m); scrollLog();
+    doc.dispatchEvent(new CustomEvent('chat:bot', { detail: { el: m } }));
   }
   function reply(key) {
     busy = true; talk(true);
     var typing = el('div', 'typing'); typing.setAttribute('aria-hidden', 'true'); typing.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(typing); scrollLog();
-    var wait = mqReduce.matches ? 80 : 650 + Math.min(700, (A[key] ? A[key].t.join('').length : 80) * 3);
+    var wait = mqReduce.matches ? 80 : 650 + Math.min(700, (A[key] ? A[key].t.map(function (k) { return T(k); }).join('').length : 80) * 3);
     setTimeout(function () {
       typing.remove(); addBot(key); renderQuick(key);
       setTimeout(function () { talk(false); busy = false; }, mqReduce.matches ? 0 : 900);
     }, wait);
   }
+  var lastSkip;
   function renderQuick(skip) {
-    quick.innerHTML = '';
-    QUICK.forEach(function (q) { if (q.id === skip) return; var c = el('button', 'chip', q.label); c.type = 'button'; c.addEventListener('click', function () { ask(q.label, q.id); }); quick.appendChild(c); });
+    lastSkip = skip; quick.innerHTML = '';
+    QUICK.forEach(function (q) { if (q.id === skip) return; var c = el('button', 'chip', T(q.label)); c.type = 'button'; c.addEventListener('click', function () { ask(T(q.label), q.id); }); quick.appendChild(c); });
   }
 
   /* ---------- inquiries by email (Web3Forms) ---------- */
@@ -151,15 +172,15 @@ const PHONE = "+381659055000";
       e.preventDefault();
       var name = inq.elements.name.value.trim(), contact = inq.elements.contact.value.trim(), msg = inq.elements.message.value.trim();
       st.className = 'inq-status';
-      if (!name || !contact || !msg) { st.textContent = 'Please fill in your name, a contact and your message.'; st.classList.add('is-err'); return; }
+      if (!name || !contact || !msg) { st.textContent = T('fs.fill'); st.classList.add('is-err'); return; }
       if (inq.elements.botcheck.checked) return;
       var data = { subject: 'Artifact.AI Studio \u2013 new website inquiry', name: name, contact: contact, message: msg, botcheck: '' };
       if (isEmail(contact)) data.email = contact;
-      sb.disabled = true; st.textContent = 'Sending\u2026';
+      sb.disabled = true; st.textContent = T('fs.sending');
       sendInquiry(data).then(function () {
-        inq.reset(); st.textContent = 'Thank you, ' + name + '! Your message has been sent. You\u2019ll get a personal answer soon.'; st.classList.add('is-ok');
+        inq.reset(); st.textContent = T('fs.ok', { name: name }); st.classList.add('is-ok');
       }).catch(function () {
-        st.textContent = 'Sorry, the message could not be sent right now. Please use the email, phone, WhatsApp or Viber buttons below.'; st.classList.add('is-err');
+        st.textContent = T('fs.err'); st.classList.add('is-err');
       }).then(function () { sb.disabled = false; });
     });
   }
@@ -169,45 +190,47 @@ const PHONE = "+381659055000";
 
   /* chat lead capture */
   var LEAD_WORDS = ['price', 'cost', 'how much', 'pricing', 'quote', 'budget', 'cena', 'cenu', 'koliko', 'ponuda', 'order', 'hire', 'commission', 'buy', 'purchase', 'porudzbina', 'porud', 'naruciti', 'narucim', 'collab', 'cooperation', 'collaborate', 'partner', 'saradnja', 'saradnju', 'custom video', 'make me', 'make a', 'i need', 'i want', 'we need', 'would like', 'interested'];
+  if (I18N && I18N.lead) Object.keys(I18N.lead).forEach(function (l) { I18N.lead[l].split('|').forEach(function (w) { if (w) LEAD_WORDS.push(w); }); });
+  var LEAD_NEEDLES = LEAD_WORDS.map(function (w) { var n = norm(w).trim(); return n.length <= 3 ? ' ' + n + ' ' : n; });
   function wantsLead(text) {
     var s = norm(text);
-    return LEAD_WORDS.some(function (w) { return s.indexOf(w.length <= 3 ? ' ' + w + ' ' : w) !== -1; });
+    return LEAD_NEEDLES.some(function (w) { return s.indexOf(w) !== -1; });
   }
   function leadIntro(key) {
-    if (key === 'price') return A.price.t;
-    if (key === 'web') return ['Thank you for your interest in a website and online presence! Please leave your name and a contact below, and the studio will send you a personal offer directly.'];
-    return ['Thank you for your interest! I\u2019ll gladly pass your request to the studio, and you\u2019ll receive a personal offer directly.', 'Please leave your name and a contact below.'];
+    if (key === 'price') return A.price.t.map(function (k) { return T(k); });
+    if (key === 'web') return [T('lead.webintro')];
+    return [T('lead.i1'), T('lead.i2')];
   }
   function startLead(lines, visitorMsg) {
     var m = el('div', 'msg bot');
     lines.forEach(function (t) { m.appendChild(el('p', null, t)); });
     var f = el('form', 'lead-form'); f.setAttribute('autocomplete', 'on');
-    var n = el('input'); n.type = 'text'; n.placeholder = 'Your name'; n.maxLength = 80; n.setAttribute('aria-label', 'Your name'); n.autocomplete = 'name';
-    var c = el('input'); c.type = 'text'; c.placeholder = 'Email or phone'; c.maxLength = 120; c.setAttribute('aria-label', 'Email or phone');
-    var d = el('input'); d.type = 'text'; d.placeholder = 'What do you need? (optional)'; d.maxLength = 300; d.setAttribute('aria-label', 'What do you need');
-    var b = el('button', null, 'Send request'); b.type = 'submit';
+    var n = el('input'); n.type = 'text'; n.placeholder = T('f.name'); n.maxLength = 80; n.setAttribute('aria-label', T('f.name')); n.autocomplete = 'name';
+    var c = el('input'); c.type = 'text'; c.placeholder = T('f.contact'); c.maxLength = 120; c.setAttribute('aria-label', T('f.contact'));
+    var d = el('input'); d.type = 'text'; d.placeholder = T('lead.need'); d.maxLength = 300; d.setAttribute('aria-label', T('lead.needAria'));
+    var b = el('button', null, T('lead.send')); b.type = 'submit';
     var err = el('p', 'lead-err'); err.setAttribute('role', 'status');
     f.appendChild(n); f.appendChild(c); f.appendChild(d); f.appendChild(b); f.appendChild(err);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = n.value.trim(), contact = c.value.trim(), extra = d.value.trim();
-      if (!name || !contact) { err.textContent = 'Please enter your name and an email or phone.'; return; }
+      if (!name || !contact) { err.textContent = T('lead.fill'); return; }
       var message = 'Visitor message in chat: ' + visitorMsg + (extra ? '\nDetails: ' + extra : '');
       var data = { subject: 'Artifact.AI Studio \u2013 chatbot lead', name: name, contact: contact, message: message, botcheck: '' };
       if (isEmail(contact)) data.email = contact;
-      b.disabled = true; err.textContent = 'Sending\u2026';
+      b.disabled = true; err.textContent = T('fs.sending');
       sendInquiry(data).then(function () {
         f.remove();
-        var t = el('div', 'msg bot'); t.appendChild(el('p', null, 'Thank you, ' + name + '! Your request has been sent to the studio, and you\u2019ll receive a personal answer soon.'));
+        var t = el('div', 'msg bot'); t.appendChild(el('p', null, T('lead.ok', { name: name })));
         var box = el('div', 'acts'); ['email', 'phone'].forEach(function (a) { actionNode(a).forEach(function (x) { box.appendChild(x); }); }); t.appendChild(box);
-        log.appendChild(t); scrollLog();
+        log.appendChild(t); scrollLog(); doc.dispatchEvent(new CustomEvent('chat:bot', { detail: { el: t } }));
       }).catch(function () {
-        b.disabled = false; err.textContent = 'Sorry, it could not be sent right now. Please use the email, phone, WhatsApp or Viber buttons.';
+        b.disabled = false; err.textContent = T('lead.err');
       });
     });
     m.appendChild(f);
     var box2 = el('div', 'acts'); ['email', 'phone'].forEach(function (a) { actionNode(a).forEach(function (x) { box2.appendChild(x); }); }); m.appendChild(box2);
-    log.appendChild(m); scrollLog();
+    log.appendChild(m); scrollLog(); doc.dispatchEvent(new CustomEvent('chat:bot', { detail: { el: m } }));
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(function () { n.focus({ preventScroll: true }); }, 50);
   }
   function replyLead(key, text) {
@@ -255,9 +278,9 @@ const PHONE = "+381659055000";
   if (cue) cue.addEventListener('click', function () { isOpen ? closePanel() : openPanel(); });
   if (stageEl) {
     var greet = el('button', 'core-greet'); greet.type = 'button';
-    greet.appendChild(el('b', null, 'Hi, I\u2019m Artifact!')); greet.appendChild(el('span', null, 'Need a custom AI video? Ask me.'));
+    var gB = el('b', null, T('greet.b')), gS = el('span', null, T('greet.s')); greet.appendChild(gB); greet.appendChild(gS);
     var gx = el('span', 'greet-x', '\u00d7'); gx.setAttribute('aria-hidden', 'true'); greet.appendChild(gx);
-    greet.setAttribute('aria-label', 'Hi, I\u2019m Artifact. Need a custom AI video? Open the chat');
+    greet.setAttribute('aria-label', T('greet.aria'));
     stageEl.appendChild(greet);
     var gT1, gT2, gone = false;
     function hideGreet() { greet.classList.remove('is-on'); gone = true; clearTimeout(gT1); clearTimeout(gT2); }
@@ -267,6 +290,15 @@ const PHONE = "+381659055000";
     fab.addEventListener('click', hideGreet);
     if (cue) cue.addEventListener('click', hideGreet);
   }
-  doc.dispatchEvent(new CustomEvent('chat:ready', { detail: { fab: fab } }));
+  /* ---------- the visitor switched the site language: relabel the chat (old messages stay as they were) ---------- */
+  doc.addEventListener('artifact:lang', function () {
+    fab.setAttribute('aria-label', T('c.fab')); fb.querySelector('b').textContent = T('c.ask');
+    panel.setAttribute('aria-label', T('c.panel')); htB.textContent = T('c.head'); htS.textContent = T('c.sub');
+    close.setAttribute('aria-label', T('c.close')); quick.setAttribute('aria-label', T('c.quick'));
+    input.placeholder = T('c.ph'); input.setAttribute('aria-label', T('c.input')); send.setAttribute('aria-label', T('c.send'));
+    note.textContent = T('c.note'); renderQuick(lastSkip);
+    if (typeof gB !== 'undefined' && gB) { gB.textContent = T('greet.b'); gS.textContent = T('greet.s'); greet.setAttribute('aria-label', T('greet.aria')); }
+  });
+  doc.dispatchEvent(new CustomEvent('chat:ready', { detail: { fab: fab, form: form, input: input, log: log, head: head, panel: panel } }));
   if (/[?&]chat=open\b/.test(location.search)) setTimeout(function () { openPanel(false); }, 400);
 })();
