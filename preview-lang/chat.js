@@ -1,0 +1,304 @@
+/* Artifact.AI Studio v2 — scripted assistant that lives in the core logo.
+   No AI service: fixed answers + simple keyword matching. Replies in the visitor's site language (lang.js, 10 languages).
+   It only talks about Artifact.AI Studio and never states a price or a date.
+   Inquiries (site form + chat leads) are sent to the studio by email via Web3Forms. */
+
+/* Web3Forms access key (public by design, it only delivers to the studio email). */
+const W3F_KEY = "6be90a8e-6bf9-4532-a1de-91ac97402e62";
+
+/* >>> Put the studio phone number here (international format, e.g. "+381601234567").
+       While it is empty the phone / WhatsApp / Viber buttons stay hidden. <<< */
+const PHONE = "+381659055000";
+
+(function () {
+  'use strict';
+  var doc = document;
+  var EMAIL = 'ivica.1986m@gmail.com';
+  var SUBJECT = 'Custom clip request \u2013 Artifact.AI Studio';
+  var MAIL = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(SUBJECT);
+  var DIGITS = String(PHONE || '').replace(/\D/g, '');
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var I18N = window.ArtifactI18n || null;
+  function T(k, vars) { return I18N ? I18N.t(k, vars) : k; }
+
+  /* ---------- the knowledge (only facts that are already on the site) ---------- */
+  var QUICK = [
+    { id: 'about', label: 'q.about' },
+    { id: 'order', label: 'q.order' },
+    { id: 'web', label: 'q.web' },
+    { id: 'process', label: 'q.process' },
+    { id: 'format', label: 'q.format' },
+    { id: 'contact', label: 'q.contact' }
+  ];
+  /* text keys live in lang.js (one dictionary per language) */
+  var A = {
+    greet: { t: ['a.greet'] },
+    about: { t: ['a.about1', 'a.about2'], acts: [{ k: 'go', href: '#services', label: 'act.services' }, { k: 'go', href: '#battles', label: 'act.work' }] },
+    order: { t: ['a.order1', 'a.order2'], acts: ['email', 'phone', { k: 'go', href: '#how', label: 'act.how' }] },
+    process: { t: ['a.process'], acts: ['email', 'phone'] },
+    price: { t: ['a.price1', 'a.price2'], acts: ['email', 'phone'] },
+    web: { t: ['a.web1', 'a.web2'], acts: [{ k: 'lead', label: 'act.reqweb' }, { k: 'go', href: '#services', label: 'act.services' }] },
+    timing: { t: ['a.timing1', 'a.timing2'], acts: ['email', 'phone'] },
+    format: { t: ['a.format1', 'a.format2'], acts: ['email', 'phone'] },
+    watch: { t: ['a.watch'], acts: [{ k: 'go', href: '#battles', label: 'act.work' }, { k: 'ext', href: 'https://youtube.com/@artifact.aistudio-u9i', label: 'YouTube' }, { k: 'ext', href: 'https://www.facebook.com/MIaipro', label: 'Facebook' }, { k: 'ext', href: 'https://www.tiktok.com/@sectorcore', label: 'TikTok' }] },
+    contact: { t: ['a.contact'], acts: ['email', 'phone'] },
+    thanks: { t: ['a.thanks'], acts: ['email', 'phone'] },
+    bye: { t: ['a.bye'], acts: ['email'] },
+    unknown: { t: ['a.unknown'] }
+  };
+
+  var KW = {
+    web: { 'website': 4, 'web site': 4, 'webshop': 3, 'landing page': 4, 'online presence': 5, 'google business': 4, 'social media': 2, 'branding': 2, 'seo': 3, 'web stranica': 4, 'sajt': 4, 'site': 1 },
+    price: { 'cena': 4, 'cenu': 4, 'koliko kosta': 5, 'koliko': 2, 'ponuda': 2, 'price': 3, 'cost': 3, 'how much': 4, 'pricing': 3, 'quote': 3, 'budget': 3, 'cheap': 2, 'expensive': 2, 'rate': 1, 'pay': 2, 'payment': 2, 'fee': 2, 'eur': 2, '$': 2, 'usd': 2 },
+    timing: { 'deadline': 3, 'how long': 3, 'turnaround': 3, 'when will': 2, 'how fast': 3, 'urgent': 3, 'days': 1, 'delivery time': 4, 'ready by': 2, 'asap': 2 },
+    format: { 'format': 3, 'vertical': 3, 'horizontal': 3, '9:16': 4, '16:9': 4, 'reels': 3, 'shorts': 3, 'resolution': 2, 'aspect': 3, 'delivery': 2, 'deliver': 2, 'landscape': 2, 'portrait': 2, 'file': 1, 'size': 1, 'tiktok': 1, 'instagram': 1 },
+    process: { 'how does it work': 5, 'how it works': 5, 'process': 3, 'steps': 3, 'how do i order': 5, 'revision': 3, 'revisions': 3 },
+    order: { 'order': 3, 'video': 1, 'ad': 1, 'product': 2, 'mascot': 3, 'animation': 2, 'event': 2, 'custom': 3, 'commission': 3, 'hire': 3, 'book': 1, 'intro': 2, 'brand': 2, 'creator': 1, 'work with': 3, 'make me': 3, 'make a': 2, 'service': 2, 'offer': 1, 'logo': 2, 'promo': 2, 'character design': 3, 'music video': 3, 'clip': 1, 'battle clip': 3, 'buy': 1, 'request': 2, 'collab': 2, 'cooperation': 3, 'collaborate': 3, 'saradnja': 4, 'saradnju': 4, 'porudzbina': 4, 'naruciti': 3, 'narucim': 3 },
+    watch: { 'watch': 3, 'youtube': 3, 'see your': 2, 'where': 1, 'facebook': 3, 'tiktok': 2, 'shop': 2, 'merch': 3, 'redbubble': 3, 'follow': 2, 'link': 1, 'videos': 2, 'portfolio': 2, 'examples': 2, 'work': 1 },
+    contact: { 'contact': 3, 'email': 3, 'e-mail': 3, 'mail': 2, 'phone': 3, 'call': 2, 'whatsapp': 3, 'viber': 3, 'reach': 3, 'talk to': 3, 'message': 2, 'number': 2, 'speak': 2, 'human': 3, 'person': 2 },
+    about: { 'what do you make': 5, 'services': 2, 'what is': 1, 'what is this': 3, 'what s this': 3, 'about': 3, 'who': 2, 'artifact': 1, 'studio': 1, 'what do you': 3, 'what you do': 3, 'creator': 1, 'serbia': 2, 'tell me': 1, 'ai': 1, 'arhekton': 2, 'ārhekton': 2 },
+    thanks: { 'thank': 4, 'thanks': 4, 'cheers': 3, 'great': 1, 'awesome': 2, 'cool': 1 },
+    bye: { 'bye': 4, 'goodbye': 4, 'see you': 3, 'later': 1 },
+    greet: { 'hi': 2, 'hello': 3, 'hey': 3, 'yo': 2, 'good morning': 3, 'good evening': 3 }
+  };
+  function norm(s) { return I18N ? I18N.norm(s) : ' ' + String(s).toLowerCase().replace(/[^a-z0-9\u0101:$\-\/ ]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+  function needle(w) {
+    if (w.charAt(0) === '=') return ' ' + norm(w.slice(1)).trim() + ' ';
+    w = norm(w).trim();
+    return /^[\p{L}\p{N}]{1,3}$/u.test(w) ? ' ' + w + ' ' : (w.length > 3 ? w : ' ' + w);
+  }
+  /* English keywords above + the keywords of all 10 languages from lang.js (anyone may type in any language) */
+  var NEEDLES = {};
+  Object.keys(KW).forEach(function (k) { NEEDLES[k] = Object.keys(KW[k]).map(function (w) { return [needle(w), KW[k][w]]; }); });
+  if (I18N && I18N.kw) Object.keys(I18N.kw).forEach(function (l) {
+    Object.keys(I18N.kw[l]).forEach(function (k) {
+      if (!NEEDLES[k]) NEEDLES[k] = [];
+      I18N.kw[l][k].split('|').forEach(function (w) {
+        if (!w) return;
+        var n = needle(w), wt = (k === 'price' || w.indexOf(' ') !== -1) ? 4 : 3;
+        for (var i = 0; i < NEEDLES[k].length; i++) if (NEEDLES[k][i][0] === n) { NEEDLES[k][i][1] = Math.max(NEEDLES[k][i][1], wt); return; } /* same word in several languages counts once */
+        NEEDLES[k].push([n, wt]);
+      });
+    });
+  });
+  function intent(text) {
+    var s = norm(text), best = null, top = 0;
+    Object.keys(NEEDLES).forEach(function (k) {
+      var sc = 0; NEEDLES[k].forEach(function (p) { if (s.indexOf(p[0]) !== -1) sc += p[1]; });
+      if (sc > top) { top = sc; best = k; }
+    });
+    return top >= 2 ? best : 'unknown';
+  }
+
+  /* ---------- DOM ---------- */
+  function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var fab = el('button', 'chat-fab is-away'); fab.type = 'button'; fab.setAttribute('aria-label', T('c.fab')); fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-expanded', 'false');
+  var fi = el('img'); fi.src = 'logo.png'; fi.alt = ''; fi.width = 68; fi.height = 71; fab.appendChild(fi);
+  var fb = el('span', 'fab-badge'); fb.setAttribute('aria-hidden', 'true'); fb.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><b></b>'; fb.querySelector('b').textContent = T('c.ask'); fab.appendChild(fb);
+
+  var panel = el('div', 'chat-panel'); panel.id = 'chat-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', T('c.panel')); panel.tabIndex = -1;
+  var head = el('div', 'chat-head'); var hi = el('img'); hi.src = 'logo-64.png'; hi.alt = ''; hi.width = 38; hi.height = 38;
+  var ht = el('div', 'grow'); var htB = el('b', null, T('c.head')), htS = el('small', null, T('c.sub')); ht.appendChild(htB); ht.appendChild(htS);
+  var close = el('button', 'chat-close', '\u00d7'); close.type = 'button'; close.setAttribute('aria-label', T('c.close'));
+  head.appendChild(hi); head.appendChild(ht); head.appendChild(close);
+  var log = el('div', 'chat-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite');
+  var quick = el('div', 'chat-quick'); quick.setAttribute('aria-label', T('c.quick'));
+  var form = el('form', 'chat-form'); form.setAttribute('autocomplete', 'off');
+  var input = el('input'); input.type = 'text'; input.placeholder = T('c.ph'); input.maxLength = 160; input.setAttribute('aria-label', T('c.input')); input.enterKeyHint = 'send';
+  var send = el('button'); send.type = 'submit'; send.setAttribute('aria-label', T('c.send'));
+  send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21.5 12 3 3.5l.02 6.5L15 12 3.02 14z"/></svg>';
+  form.appendChild(input); form.appendChild(send);
+  var note = el('p', 'chat-note', T('c.note'));
+  panel.appendChild(head); panel.appendChild(log); panel.appendChild(quick); panel.appendChild(form); panel.appendChild(note);
+  doc.body.appendChild(panel); doc.body.appendChild(fab);
+
+  /* ---------- behaviour ---------- */
+  var isOpen = false, started = false, busy = false, lastFocus = null;
+  function talk(on) { doc.documentElement.classList.toggle('core-talk', !!on); doc.dispatchEvent(new CustomEvent('core:talk', { detail: !!on })); }
+  function scrollLog() { log.scrollTop = log.scrollHeight; }
+  function addUser(text) { var m = el('div', 'msg user', text); log.appendChild(m); scrollLog(); }
+  function actionNode(a) {
+    if (a === 'email') { var m = el('a', 'act act-email', '\u2709 ' + T('f.email')); m.href = MAIL; return [m]; }
+    if (a === 'phone') {
+      if (!DIGITS) return [];
+      var tel = el('a', 'act act-phone', '\u260e ' + T('act.call')); tel.href = 'tel:' + (String(PHONE).trim().charAt(0) === '+' ? '+' : '') + DIGITS;
+      var wa = el('a', 'act act-wa', 'WhatsApp'); wa.href = 'https://wa.me/' + DIGITS; wa.target = '_blank'; wa.rel = 'noopener';
+      var vb = el('a', 'act act-viber', 'Viber'); vb.href = 'viber://chat?number=%2B' + DIGITS;
+      return [tel, wa, vb];
+    }
+    if (a.k === 'lead') { var lb = el('button', 'act act-link', T(a.label)); lb.type = 'button'; lb.addEventListener('click', function () { startLead([T('lead.web')], 'Websites & online presence'); }); return [lb]; }
+    var n = el('a', 'act act-link', T(a.label)); n.href = a.href;
+    if (a.k === 'ext') { n.target = '_blank'; n.rel = 'noopener'; } else n.addEventListener('click', function () { if (window.innerWidth < 720) setTimeout(closePanel, 150); });
+    return [n];
+  }
+  function addBot(key) {
+    var ans = A[key] || A.unknown, m = el('div', 'msg bot');
+    ans.t.forEach(function (p) { m.appendChild(el('p', null, T(p))); });
+    if (ans.acts) { var box = el('div', 'acts'); ans.acts.forEach(function (a) { actionNode(a).forEach(function (n) { box.appendChild(n); }); }); if (box.childNodes.length) m.appendChild(box); }
+    log.appendChild(m); scrollLog();
+    doc.dispatchEvent(new CustomEvent('chat:bot', { detail: { el: m } }));
+  }
+  function reply(key) {
+    busy = true; talk(true);
+    var typing = el('div', 'typing'); typing.setAttribute('aria-hidden', 'true'); typing.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(typing); scrollLog();
+    var wait = mqReduce.matches ? 80 : 650 + Math.min(700, (A[key] ? A[key].t.map(function (k) { return T(k); }).join('').length : 80) * 3);
+    setTimeout(function () {
+      typing.remove(); addBot(key); renderQuick(key);
+      setTimeout(function () { talk(false); busy = false; }, mqReduce.matches ? 0 : 900);
+    }, wait);
+  }
+  var lastSkip;
+  function renderQuick(skip) {
+    lastSkip = skip; quick.innerHTML = '';
+    QUICK.forEach(function (q) { if (q.id === skip) return; var c = el('button', 'chip', T(q.label)); c.type = 'button'; c.addEventListener('click', function () { ask(T(q.label), q.id); }); quick.appendChild(c); });
+  }
+
+  /* ---------- inquiries by email (Web3Forms) ---------- */
+  var W3F_URL = 'https://api.web3forms.com/submit';
+  function sendInquiry(data) {
+    data.access_key = W3F_KEY;
+    data.from_name = 'Artifact.AI Studio website';
+    data.page = location.href.split('#')[0];
+    return fetch(W3F_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('send failed'); return j; }); });
+  }
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  /* site contact form */
+  var inq = doc.getElementById('inquiry-form');
+  if (inq) {
+    var st = inq.querySelector('.inq-status'), sb = inq.querySelector('button[type="submit"]');
+    inq.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = inq.elements.name.value.trim(), contact = inq.elements.contact.value.trim(), msg = inq.elements.message.value.trim();
+      st.className = 'inq-status';
+      if (!name || !contact || !msg) { st.textContent = T('fs.fill'); st.classList.add('is-err'); return; }
+      if (inq.elements.botcheck.checked) return;
+      var data = { subject: 'Artifact.AI Studio \u2013 new website inquiry', name: name, contact: contact, message: msg, botcheck: '' };
+      if (isEmail(contact)) data.email = contact;
+      sb.disabled = true; st.textContent = T('fs.sending');
+      sendInquiry(data).then(function () {
+        inq.reset(); st.textContent = T('fs.ok', { name: name }); st.classList.add('is-ok');
+      }).catch(function () {
+        st.textContent = T('fs.err'); st.classList.add('is-err');
+      }).then(function () { sb.disabled = false; });
+    });
+  }
+  [].slice.call(doc.querySelectorAll('[data-open-chat]')).forEach(function (b) {
+    b.addEventListener('click', function () { openPanel(); });
+  });
+
+  /* chat lead capture */
+  var LEAD_WORDS = ['price', 'cost', 'how much', 'pricing', 'quote', 'budget', 'cena', 'cenu', 'koliko', 'ponuda', 'order', 'hire', 'commission', 'buy', 'purchase', 'porudzbina', 'porud', 'naruciti', 'narucim', 'collab', 'cooperation', 'collaborate', 'partner', 'saradnja', 'saradnju', 'custom video', 'make me', 'make a', 'i need', 'i want', 'we need', 'would like', 'interested'];
+  if (I18N && I18N.lead) Object.keys(I18N.lead).forEach(function (l) { I18N.lead[l].split('|').forEach(function (w) { if (w) LEAD_WORDS.push(w); }); });
+  var LEAD_NEEDLES = LEAD_WORDS.map(function (w) { var n = norm(w).trim(); return n.length <= 3 ? ' ' + n + ' ' : n; });
+  function wantsLead(text) {
+    var s = norm(text);
+    return LEAD_NEEDLES.some(function (w) { return s.indexOf(w) !== -1; });
+  }
+  function leadIntro(key) {
+    if (key === 'price') return A.price.t.map(function (k) { return T(k); });
+    if (key === 'web') return [T('lead.webintro')];
+    return [T('lead.i1'), T('lead.i2')];
+  }
+  function startLead(lines, visitorMsg) {
+    var m = el('div', 'msg bot');
+    lines.forEach(function (t) { m.appendChild(el('p', null, t)); });
+    var f = el('form', 'lead-form'); f.setAttribute('autocomplete', 'on');
+    var n = el('input'); n.type = 'text'; n.placeholder = T('f.name'); n.maxLength = 80; n.setAttribute('aria-label', T('f.name')); n.autocomplete = 'name';
+    var c = el('input'); c.type = 'text'; c.placeholder = T('f.contact'); c.maxLength = 120; c.setAttribute('aria-label', T('f.contact'));
+    var d = el('input'); d.type = 'text'; d.placeholder = T('lead.need'); d.maxLength = 300; d.setAttribute('aria-label', T('lead.needAria'));
+    var b = el('button', null, T('lead.send')); b.type = 'submit';
+    var err = el('p', 'lead-err'); err.setAttribute('role', 'status');
+    f.appendChild(n); f.appendChild(c); f.appendChild(d); f.appendChild(b); f.appendChild(err);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = n.value.trim(), contact = c.value.trim(), extra = d.value.trim();
+      if (!name || !contact) { err.textContent = T('lead.fill'); return; }
+      var message = 'Visitor message in chat: ' + visitorMsg + (extra ? '\nDetails: ' + extra : '');
+      var data = { subject: 'Artifact.AI Studio \u2013 chatbot lead', name: name, contact: contact, message: message, botcheck: '' };
+      if (isEmail(contact)) data.email = contact;
+      b.disabled = true; err.textContent = T('fs.sending');
+      sendInquiry(data).then(function () {
+        f.remove();
+        var t = el('div', 'msg bot'); t.appendChild(el('p', null, T('lead.ok', { name: name })));
+        var box = el('div', 'acts'); ['email', 'phone'].forEach(function (a) { actionNode(a).forEach(function (x) { box.appendChild(x); }); }); t.appendChild(box);
+        log.appendChild(t); scrollLog(); doc.dispatchEvent(new CustomEvent('chat:bot', { detail: { el: t } }));
+      }).catch(function () {
+        b.disabled = false; err.textContent = T('lead.err');
+      });
+    });
+    m.appendChild(f);
+    var box2 = el('div', 'acts'); ['email', 'phone'].forEach(function (a) { actionNode(a).forEach(function (x) { box2.appendChild(x); }); }); m.appendChild(box2);
+    log.appendChild(m); scrollLog(); doc.dispatchEvent(new CustomEvent('chat:bot', { detail: { el: m } }));
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(function () { n.focus({ preventScroll: true }); }, 50);
+  }
+  function replyLead(key, text) {
+    busy = true; talk(true);
+    var typing = el('div', 'typing'); typing.setAttribute('aria-hidden', 'true'); typing.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(typing); scrollLog();
+    setTimeout(function () {
+      typing.remove(); startLead(leadIntro(key), text); renderQuick();
+      setTimeout(function () { talk(false); busy = false; }, mqReduce.matches ? 0 : 900);
+    }, mqReduce.matches ? 80 : 800);
+  }
+  function ask(text, forced) {
+    if (busy) return; text = String(text).trim(); if (!text) return;
+    addUser(text);
+    var key = forced || intent(text);
+    if (key === 'price' || forced === 'order' || ((key === 'order' || key === 'web' || key === 'contact' || key === 'unknown') && wantsLead(text))) replyLead(key, text);
+    else reply(key);
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); });
+
+  function openPanel(focusInput) {
+    if (isOpen) return; isOpen = true; lastFocus = doc.activeElement;
+    panel.classList.add('is-open'); fab.setAttribute('aria-expanded', 'true');
+    if (!started) { started = true; reply('greet'); }
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    setTimeout(function () { (fine && focusInput !== false ? input : panel).focus({ preventScroll: true }); }, 60);
+  }
+  function closePanel() {
+    if (!isOpen) return; isOpen = false; panel.classList.remove('is-open'); fab.setAttribute('aria-expanded', 'false');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  fab.addEventListener('click', function () { isOpen ? closePanel() : openPanel(); });
+  close.addEventListener('click', closePanel);
+  doc.addEventListener('core:open', function () { isOpen ? closePanel() : openPanel(); });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) closePanel(); });
+  renderQuick();
+
+
+  /* ---------- contact buttons on the page use the same email / phone ---------- */
+  [].slice.call(doc.querySelectorAll('[data-contact-actions]')).forEach(function (box) {
+    actionNode('phone').forEach(function (n) { n.classList.add('btn', 'btn-ghost'); box.appendChild(n); });
+  });
+
+  /* ---------- make it obvious that the logo talks: cue button + a greeting bubble ---------- */
+  var cue = doc.getElementById('core-cue'), stageEl = doc.getElementById('core-stage');
+  if (cue) cue.addEventListener('click', function () { isOpen ? closePanel() : openPanel(); });
+  if (stageEl) {
+    var greet = el('button', 'core-greet'); greet.type = 'button';
+    var gB = el('b', null, T('greet.b')), gS = el('span', null, T('greet.s')); greet.appendChild(gB); greet.appendChild(gS);
+    var gx = el('span', 'greet-x', '\u00d7'); gx.setAttribute('aria-hidden', 'true'); greet.appendChild(gx);
+    greet.setAttribute('aria-label', T('greet.aria'));
+    stageEl.appendChild(greet);
+    var gT1, gT2, gone = false;
+    function hideGreet() { greet.classList.remove('is-on'); gone = true; clearTimeout(gT1); clearTimeout(gT2); }
+    greet.addEventListener('click', function (e) { if (e.target === gx) { hideGreet(); return; } hideGreet(); openPanel(); });
+    gT1 = setTimeout(function () { if (!isOpen && !gone) { greet.classList.add('is-on'); gT2 = setTimeout(hideGreet, 9000); } }, 2000);
+    doc.addEventListener('core:open', hideGreet);
+    fab.addEventListener('click', hideGreet);
+    if (cue) cue.addEventListener('click', hideGreet);
+  }
+  /* ---------- the visitor switched the site language: relabel the chat (old messages stay as they were) ---------- */
+  doc.addEventListener('artifact:lang', function () {
+    fab.setAttribute('aria-label', T('c.fab')); fb.querySelector('b').textContent = T('c.ask');
+    panel.setAttribute('aria-label', T('c.panel')); htB.textContent = T('c.head'); htS.textContent = T('c.sub');
+    close.setAttribute('aria-label', T('c.close')); quick.setAttribute('aria-label', T('c.quick'));
+    input.placeholder = T('c.ph'); input.setAttribute('aria-label', T('c.input')); send.setAttribute('aria-label', T('c.send'));
+    note.textContent = T('c.note'); renderQuick(lastSkip);
+    if (typeof gB !== 'undefined' && gB) { gB.textContent = T('greet.b'); gS.textContent = T('greet.s'); greet.setAttribute('aria-label', T('greet.aria')); }
+  });
+  doc.dispatchEvent(new CustomEvent('chat:ready', { detail: { fab: fab, form: form, input: input, log: log, head: head, panel: panel } }));
+  if (/[?&]chat=open\b/.test(location.search)) setTimeout(function () { openPanel(false); }, 400);
+})();
