@@ -28,15 +28,192 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="preload" href="../logo.png" as="image" fetchpriority="high">
   <link rel="preload" href="../fonts/bangers-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="../fonts.css?v=202612160046">
-  <link rel="stylesheet" href="../style.css?v=202612160046">
-  <link rel="stylesheet" href="fx.css?v=202612160046">
+  <script>document.documentElement.classList.add("js");(function(){var s=0;try{s=sessionStorage.getItem("fxIntro")}catch(e){}if(/[?&]intro=1/.test(location.search))s=0;if(!s)document.documentElement.classList.add("vi-on")})();</script>
+  <link rel="stylesheet" href="../fonts.css?v=202612160022">
+  <link rel="stylesheet" href="../style.css?v=202612160022">
+  <link rel="stylesheet" href="fx.css?v=202612160126">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio","name":"Artifact.AI Studio","slogan":"FIGHT FOR ARTIFACT","url":"https://ivicaexe.github.io/artifact-ai-studio/","logo":"https://ivicaexe.github.io/artifact-ai-studio/icon-512.png","image":"https://ivicaexe.github.io/artifact-ai-studio/og-logo.jpg","email":"ivica.1986m@gmail.com","telephone":"+381659055000","description":"Custom AI videos and AI visuals, made to order, plus websites and complete online presence.","address":{"@type":"PostalAddress","addressLocality":"Svilajnac","addressCountry":"RS"},"areaServed":"Worldwide","sameAs":["https://www.youtube.com/@artifact.aistudio-u9i","https://www.facebook.com/MIaipro","https://www.tiktok.com/@sectorcore"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Artifact.AI Studio services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom AI Videos","description":"Made from your idea, in any style.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Short-Form Social Clips","description":"Vertical 9:16 for TikTok, Reels and Shorts, horizontal on request.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Logo & Brand Animations","description":"Logo animations for intros, promos and ads.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Product & Ad Visuals","description":"Videos and images that show your product at its best.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Characters & Mascots","description":"A unique character for a brand, game or story.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Music Video & Event Visuals","description":"Visuals for tracks, shows and event screens.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom Battles & Transformations","description":"Fight scenes and transformations for creators, games and fan content.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Image Design","description":"Posters, covers, banners and social images.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites & Complete Online Presence","description":"Custom website design and build, Google Business Profile setup, social media profile setup and branding, ad campaigns, and concept development for client ideas.","provider":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}}]}},{"@type":"WebSite","@id":"https://ivicaexe.github.io/artifact-ai-studio/#website","url":"https://ivicaexe.github.io/artifact-ai-studio/","name":"Artifact.AI Studio","inLanguage":"en","publisher":{"@id":"https://ivicaexe.github.io/artifact-ai-studio/#studio"}}]}</script>
 </head>
 <body>
-  <div class="fx-screen" id="fx-screen" aria-hidden="true"><div class="fx-ov fx-doors fx-boot is-shut fx-instant"><div class="fx-door l"></div><div class="fx-door r"></div><i class="fx-seam"></i><i class="fx-spark"></i><span class="fx-sfx fx-sfx-boot">FIGHT!</span></div></div>
-  <a class="skip" href="#about">Skip to content</a>
+  <div class="vi" id="fx-intro" aria-hidden="true"></div>
+  <script>
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement, host = d.getElementById('fx-intro');
+  if (!host || !root.classList.contains('vi-on')) return;
+  try { sessionStorage.setItem('fxIntro', '1'); } catch (e) {}
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---- timeline (ms) ---- */
+  var TL = { gear: 500, gearD: 1300, bolt: 750, boltStep: 60, boltD: 380, clamp: 1900, clampStep: 170, clampD: 400, vent: 2800, ventD: 800, wheel: 3500, wheelD: 900, door: 4450, doorD: 900, impact: 5260, zoom: 5300, zoomD: 700, end: 6050 };
+  var clicks = [];
+  function U(v) { return 'calc(var(--u) * ' + v + ')'; }
+  function mk(cls, par, st) { var e = d.createElement('div'); e.className = cls; if (st) e.style.cssText = st; par.appendChild(e); return e; }
+  function sv(par, cls, vb, inner, st) { par.insertAdjacentHTML('beforeend', '<svg class="' + cls + '" viewBox="' + vb + '" style="' + (st || '') + '" aria-hidden="true">' + inner + '</svg>'); return par.lastElementChild; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pt(c, r, a) { var t = a * Math.PI / 180; return [c + r * Math.cos(t), c + r * Math.sin(t)]; }
+  /* involute-ish gear outline. tooth centred on 0deg; inner = internal (ring) gear */
+  function gear(Z, Rp, inner) {
+    var st = 360 / Z, a = 6, dd = 7, Rt = inner ? Rp - a : Rp + a, Rr = inner ? Rp + dd : Rp - dd, p = '';
+    for (var i = 0; i < Z; i++) {
+      var c = i * st, q = [[Rr, c - .32 * st], [Rt, c - .15 * st], [Rt, c + .15 * st], [Rr, c + .32 * st]];
+      for (var k = 0; k < 4; k++) { var xy = pt(0, q[k][0], q[k][1]); p += (i + k ? 'L' : 'M') + xy[0].toFixed(1) + ' ' + xy[1].toFixed(1); }
+    }
+    return p + 'Z';
+  }
+  function circ(cx, cy, r) { return 'M' + (cx - r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0Z'; }
+  function hex(r) { var s = ''; for (var i = 0; i < 6; i++) { var xy = pt(0, r, i * 60); s += (i ? 'L' : 'M') + xy[0].toFixed(1) + ' ' + xy[1].toFixed(1); } return s + 'Z'; }
+  function flash(par, st, t) { var f = mk('vi-fl', par, st); f.style.setProperty('--t', t); return f; }
+
+  /* ---- shared gradients (one hidden svg) ---- */
+  host.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+    '<linearGradient id="viG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4d9de"/><stop offset=".3" stop-color="#8d949c"/><stop offset=".6" stop-color="#4a4f56"/><stop offset=".82" stop-color="#9aa1a8"/><stop offset="1" stop-color="#3b3f45"/></linearGradient>' +
+    '<linearGradient id="viH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1d20"/><stop offset=".25" stop-color="#7b838b"/><stop offset=".42" stop-color="#e6e9ec"/><stop offset=".6" stop-color="#7a8189"/><stop offset="1" stop-color="#1a1c1f"/></linearGradient>' +
+    '<linearGradient id="viV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa1a8"/><stop offset=".5" stop-color="#4b5056"/><stop offset="1" stop-color="#202226"/></linearGradient>' +
+    '<radialGradient id="viD" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#050506"/><stop offset=".7" stop-color="#14161a"/><stop offset="1" stop-color="#2a2d31"/></radialGradient>' +
+    '<radialGradient id="viP" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#0b0c0e"/><stop offset=".93" stop-color="#17191d"/><stop offset="1" stop-color="#050506"/></radialGradient>' +
+    '</defs></svg>');
+
+  var shake = mk('vi-shake', host), stage = mk('vi-stage', shake), wall = mk('vi-wall', stage), box = mk('vi-box', stage);
+
+  /* ---- wall-mounted status panel (3 lamps) and pressure gauge, in the wall above / below the door ---- */
+  var pan = mk('vi-panel', box, 'left:' + U(330) + ';top:' + U(-190) + ';width:' + U(340) + ';height:' + U(120));
+  [['LOCK', 'r', 300, 2450], ['PRESS', 'a', 2800, 3600], ['OPEN', 'g', 4300, 99999]].forEach(function (l, i) {
+    var cell = mk('vi-lampc', pan, 'left:' + U(20 + i * 104) + ';top:' + U(14) + ';width:' + U(96) + ';height:' + U(92));
+    var lp = mk('vi-lamp', cell); mk('vi-lon vi-l' + l[1], lp).style.cssText = '--t:' + l[2] + ';--o:' + l[3];
+    mk('vi-lab', cell).textContent = l[0];
+  });
+  var gau = mk('vi-gauge', box, 'left:' + U(405) + ';top:' + U(1060) + ';width:' + U(190) + ';height:' + U(190));
+  mk('vi-gface', gau); mk('vi-gneedle', gau).style.cssText = '--t:' + TL.vent; mk('vi-ghub', gau);
+  mk('vi-glab', gau).textContent = 'BAR';
+
+  /* ---- door glow / shadowed opening (under the door) ---- */
+  mk('vi-glow', box, '--t:' + TL.door);
+
+  /* ---- frame ring + static details (sockets, anchor bolts, vents, pipes, hinge leaves) ---- */
+  mk('vi-ring', box);
+  var rs = '<circle cx="500" cy="500" r="496" fill="none" stroke="#0a0b0c" stroke-width="5"/><circle cx="500" cy="500" r="382" fill="none" stroke="#050506" stroke-width="6"/><circle cx="500" cy="500" r="388" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>';
+  for (var i = 0; i < 12; i++) {
+    var a = i * 30;
+    rs += '<g transform="rotate(' + a + ' 500 500)"><rect x="466" y="14" width="68" height="110" rx="9" fill="url(#viG)" stroke="#050506" stroke-width="3"/><rect x="477" y="22" width="46" height="96" rx="5" fill="url(#viD)" stroke="#000" stroke-width="2"/><rect x="480" y="26" width="3" height="88" fill="rgba(255,255,255,.07)"/></g>';
+    var ab = pt(500, 490, a + 15 - 90);
+    rs += '<g transform="translate(' + ab[0].toFixed(1) + ' ' + ab[1].toFixed(1) + ')"><path d="' + hex(8) + '" fill="url(#viG)" stroke="#050506" stroke-width="1.6"/><circle r="3" fill="#0e0f11"/></g>';
+  }
+  [[905, 95, 45], [95, 95, -45], [95, 905, -135], [905, 905, 135]].forEach(function (v) {
+    var dx = 500 - v[0], dy = 500 - v[1], L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L;
+    rs += '<line x1="' + v[0] + '" y1="' + v[1] + '" x2="' + (v[0] + ux * 105) + '" y2="' + (v[1] + uy * 105) + '" stroke="#050506" stroke-width="30" stroke-linecap="round"/><line x1="' + v[0] + '" y1="' + v[1] + '" x2="' + (v[0] + ux * 105) + '" y2="' + (v[1] + uy * 105) + '" stroke="url(#viH)" stroke-width="22" stroke-linecap="round"/>' +
+      '<g transform="translate(' + v[0] + ' ' + v[1] + ') rotate(' + v[2] + ')"><rect x="-46" y="-34" width="92" height="68" rx="8" fill="url(#viG)" stroke="#050506" stroke-width="3"/><rect x="-36" y="-24" width="72" height="48" rx="4" fill="#050506"/>';
+    for (var s = -3; s <= 3; s++) rs += '<rect x="-34" y="' + (s * 6.4 - 2) + '" width="68" height="3.4" fill="#3d4147"/>';
+    rs += '</g>';
+  });
+  sv(box, 'vi-rsvg', '0 0 1000 1000', rs);
+
+  /* ---- door group (swings on the left hinge) ---- */
+  var dg = mk('vi-doorg', box);
+  dg.style.setProperty('--t', TL.door);
+  for (var b = 0; b < 12; b++) {
+    var bw = mk('vi-bw', dg, 'transform:rotate(' + b * 30 + 'deg)');
+    var bt = TL.bolt + b * TL.boltStep, bo = mk('vi-b', bw, '--t:' + bt + ';--dur:' + TL.boltD);
+    flash(bo, '', bt + TL.boltD - 40); clicks.push([bt + TL.boltD - 30, 7]);
+  }
+  mk('vi-disc', dg, 'left:' + U(108) + ';top:' + U(108) + ';width:' + U(784) + ';height:' + U(784));
+  var ds = '<circle cx="500" cy="500" r="391" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3"/><circle cx="500" cy="500" r="378" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="5"/><circle cx="500" cy="500" r="366" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/>' +
+    '<circle cx="500" cy="500" r="300" fill="none" stroke="#050506" stroke-width="8"/><circle cx="500" cy="500" r="305" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2.5"/><circle cx="500" cy="500" r="296" fill="url(#viP)"/>';
+  for (var c = 0; c < 12; c++) {   /* bolt guide cheeks: keep each bolt aligned in its bore */
+    ds += '<g transform="rotate(' + c * 30 + ' 500 500)"><rect x="446" y="100" width="22" height="48" rx="4" fill="url(#viV)" stroke="#050506" stroke-width="2.5"/><rect x="532" y="100" width="22" height="48" rx="4" fill="url(#viV)" stroke="#050506" stroke-width="2.5"/></g>';
+  }
+  [45, 135, 225, 315].forEach(function (a2) {   /* lugs the clamps hold */
+    ds += '<g transform="rotate(' + a2 + ' 500 500)"><path d="M470 124 L530 124 L520 76 L480 76 Z" fill="url(#viG)" stroke="#050506" stroke-width="3"/><circle cx="500" cy="98" r="9" fill="#0b0c0e"/></g>';
+  });
+  [330, 500, 670].forEach(function (y) {   /* door-side hinge leaves */
+    ds += '<rect x="108" y="' + (y - 30) + '" width="76" height="60" rx="6" fill="url(#viV)" stroke="#050506" stroke-width="3"/><circle cx="130" cy="' + y + '" r="6" fill="#0b0c0e"/><circle cx="162" cy="' + y + '" r="6" fill="#0b0c0e"/>';
+  });
+  /* planet carrier (fixed): holds the three planet pins */
+  var PH = [-90, 30, 150], PC = PH.map(function (p) { return pt(500, 180, p); });
+  PC.forEach(function (q) { ds += '<line x1="500" y1="500" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#050506" stroke-width="50" stroke-linecap="round"/><line x1="500" y1="500" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#2d3036" stroke-width="42" stroke-linecap="round"/>'; });
+  ds += '<rect x="372" y="826" width="256" height="46" rx="6" fill="url(#viV)" stroke="#050506" stroke-width="3"/><text x="500" y="858" text-anchor="middle" font-family="Chakra Petch, Arial Narrow, sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#15171a">ARTIFACT.AI  SEAL-00</text>';
+  sv(dg, 'vi-dsvg', '0 0 1000 1000', ds);
+
+  /* gear train: sun (centre) meshes with 3 planets, which mesh with the internal ring gear that drives the bolt cam */
+  var TH = 140;  /* sun turn (deg): planets -1.5x, ring -0.4286x */
+  var gs = function (cx, cy, R, path, extra, cls, vars) {
+    var s = sv(dg, 'vi-gear ' + cls, (-R) + ' ' + (-R) + ' ' + 2 * R + ' ' + 2 * R, '<path d="' + path + '" fill="url(#viG)" fill-rule="evenodd" stroke="#050506" stroke-width="2.4" stroke-linejoin="round"/>' + extra, 'left:' + U(cx - R) + ';top:' + U(cy - R) + ';width:' + U(2 * R) + ';height:' + U(2 * R) + ';' + vars);
+    return s;
+  };
+  var ringExtra = '';
+  for (var k = 0; k < 12; k++) { var q0 = pt(0, 273, k * 30), q1 = pt(0, 273, k * 30 + 9); ringExtra += '<path d="M' + q0[0].toFixed(1) + ' ' + q0[1].toFixed(1) + 'A273 273 0 0 1 ' + q1[0].toFixed(1) + ' ' + q1[1].toFixed(1) + '" fill="none" stroke="#050506" stroke-width="6" stroke-linecap="round"/>'; }
+  gs(500, 500, 284, circ(0, 0, 282) + gear(42, 252, true), ringExtra + '<circle r="282" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>', 'vi-gring', '--t:' + TL.gear + ';--d:' + (-TH * 18 / 42).toFixed(1) + 'deg;--dur:' + TL.gearD);
+  PC.forEach(function (q, n) {
+    var holes = ''; for (var h = 0; h < 4; h++) { var hp = pt(0, 44, h * 90 + 45); holes += circ(hp[0].toFixed(1) * 1, hp[1].toFixed(1) * 1, 11); }
+    gs(q[0], q[1], 80, gear(12, 72, false) + holes, '<circle r="22" fill="#14161a" stroke="#050506" stroke-width="2"/><path d="' + hex(12) + '" fill="url(#viG)" stroke="#050506" stroke-width="1.5"/>', 'vi-gpl', '--t:' + TL.gear + ';--r0:' + (PH[n] + 180) + 'deg;--d:' + (-TH * 1.5).toFixed(1) + 'deg;--dur:' + TL.gearD);
+  });
+  gs(500, 500, 116, gear(18, 108, false) + circ(0, 0, 40), '', 'vi-gsun', '--t:' + TL.gear + ';--d:' + TH + 'deg;--dur:' + TL.gearD);
+  var core = mk('vi-core', dg, 'left:' + U(430) + ';top:' + U(430) + ';width:' + U(140) + ';height:' + U(140) + ';--t:' + TL.wheel + ';--dur:' + TL.wheelD);
+  mk('vi-cglow', dg, 'left:' + U(430) + ';top:' + U(430) + ';width:' + U(140) + ';height:' + U(140) + ';--t:' + (TL.wheel + TL.wheelD - 40));
+  for (var w = 1; w <= 8; w++) clicks.push([TL.wheel + w * TL.wheelD / 8 - 25, w === 8 ? 13 : 5]);
+
+  /* clamps (on the frame, hold the door lugs) */
+  [45, 135, 225, 315].forEach(function (a3, n) {
+    var p = pt(500, 462, a3 - 90), t = TL.clamp + n * TL.clampStep;
+    var cl = mk('vi-clamp', box, 'left:' + U(p[0] - 100) + ';top:' + U(p[1] - 100) + ';width:' + U(200) + ';height:' + U(200) + ';transform:rotate(' + (a3 + 180) + 'deg);--r0:' + (a3 + 180) + 'deg;--t:' + t + ';--dur:' + TL.clampD);
+    sv(cl, 'vi-csvg', '0 0 200 200', '<rect x="80" y="126" width="40" height="52" rx="7" fill="url(#viV)" stroke="#050506" stroke-width="3"/><rect x="82" y="22" width="36" height="110" rx="8" fill="url(#viH)" stroke="#050506" stroke-width="3"/><path d="M82 22 H150 V54 H118 V40 H82 Z" fill="url(#viH)" stroke="#050506" stroke-width="3" stroke-linejoin="round"/><path d="' + hex(27).replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g, function (m, c2, x, y) { return c2 + (+x + 100) + ' ' + (+y + 112); }) + '" fill="url(#viG)" stroke="#050506" stroke-width="3"/><circle cx="100" cy="112" r="11" fill="#14161a"/><line x1="92" y1="112" x2="108" y2="112" stroke="#6c7279" stroke-width="3"/>');
+    flash(cl, 'left:' + U(100 + 30) + ';top:' + U(34), t + TL.clampD - 60); clicks.push([t + TL.clampD - 50, 9]);
+  });
+
+  /* hinge barrels (the fixed axis the door turns about) */
+  var hs = ''; [330, 500, 670].forEach(function (y) { hs += '<rect x="86" y="' + (y - 34) + '" width="44" height="68" rx="10" fill="url(#viH)" stroke="#050506" stroke-width="3"/><rect x="92" y="' + (y - 40) + '" width="32" height="8" fill="#0b0c0e"/><circle cx="108" cy="' + y + '" r="8" fill="#14161a" stroke="#050506" stroke-width="2"/>'; });
+  sv(box, 'vi-hsvg', '0 0 1000 1000', hs);
+
+  /* steam from the four relief valves, venting while the gauge drops */
+  [[905, 95, 1, -1], [95, 95, -1, -1], [95, 905, -1, 1], [905, 905, 1, 1]].forEach(function (v, vi) {
+    for (var s = 0; s < 6; s++) {
+      var sz = rnd(150, 240), t = TL.vent + vi * 60 + s * 105;
+      mk('vi-steam', box, 'left:' + U(v[0] - sz / 2) + ';top:' + U(v[1] - sz / 2) + ';width:' + U(sz) + ';height:' + U(sz) + ';--t:' + t + ';--dx:' + U(v[2] * rnd(30, 90)) + ';--dy:' + U(v[3] * rnd(90, 220)));
+    }
+  });
+
+  /* ---- impact: dust + debris (above the stage, not zoomed) ---- */
+  var fxl = mk('vi-dust', shake);
+  for (var du = 0; du < 14; du++) {
+    var an = du / 14 * 360 + rnd(-12, 12), pp = pt(0, 1, an), sz2 = rnd(380, 620);
+    mk('vi-puff', fxl, 'width:' + sz2 + 'px;height:' + sz2 + 'px;margin:' + (-sz2 / 2) + 'px 0 0 ' + (-sz2 / 2) + 'px;--dx:' + (pp[0] * rnd(260, 520)).toFixed(0) + 'px;--dy:' + (pp[1] * rnd(260, 700) + 120).toFixed(0) + 'px;--t:' + (TL.impact + rnd(0, 120)).toFixed(0));
+  }
+  for (var de = 0; de < 22; de++) {
+    var an2 = rnd(0, 360), pq = pt(0, 1, an2), sz3 = rnd(14, 44), pts = '';
+    for (var pi = 0; pi < 6; pi++) { var xy2 = pt(50, rnd(32, 52), pi * 60 + rnd(-14, 14)); pts += (pi ? ',' : '') + xy2[0].toFixed(0) + '% ' + xy2[1].toFixed(0) + '%'; }
+    mk('vi-deb', fxl, 'width:' + sz3 + 'px;height:' + sz3 + 'px;margin:' + (-sz3 / 2) + 'px;clip-path:polygon(' + pts + ');--dx:' + (pq[0] * rnd(300, 900)).toFixed(0) + 'px;--dy:' + (pq[1] * rnd(300, 900) + rnd(250, 700)).toFixed(0) + 'px;--rot:' + rnd(-540, 540).toFixed(0) + 'deg;--t:' + (TL.impact + rnd(0, 90)).toFixed(0));
+  }
+  mk('vi-burst', fxl, '--t:' + TL.impact);
+  mk('vi-fx', host); mk('vi-grain', host); mk('vi-black', host);
+  var hint = mk('vi-hint', host); hint.textContent = 'TAP TO SKIP';
+
+  /* ---- camera shake: rumble that grows, a jolt on every click, a heavy hit at impact ---- */
+  clicks.push([TL.door + 150, 14], [TL.impact, 46]);
+  var kf = '@keyframes viShake{', N = Math.ceil(TL.end / 40), amp = RM ? .5 : 1;
+  for (var f = 0; f <= N; f++) {
+    var tm = f * 40, run = tm < TL.door ? 1.6 + 3.4 * Math.min(1, tm / TL.door) : (tm < TL.impact ? 2.5 : 0), e = run;
+    clicks.forEach(function (c4) { if (tm >= c4[0]) e += c4[1] * Math.exp(-(tm - c4[0]) / (c4[1] > 30 ? 170 : 55)); });
+    e *= amp;
+    kf += (f / N * 100).toFixed(2) + '%{transform:translate3d(' + rnd(-e, e).toFixed(1) + 'px,' + rnd(-e, e).toFixed(1) + 'px,0)}';
+  }
+  var st = d.createElement('style'); st.textContent = kf + '}'; host.appendChild(st);
+  shake.style.animation = 'viShake ' + TL.end + 'ms linear both';
+
+  /* set the per-element timing vars */
+  [].forEach.call(host.querySelectorAll('[style*="--t"]'), function () {});
+  stage.style.setProperty('--z', TL.zoom); stage.style.setProperty('--zd', TL.zoomD);
+  host.style.background = 'transparent';
+  host.classList.add('vi-run');
+
+  /* ---- finish / skip ---- */
+  var done = false;
+  function finish() { if (done) return; done = true; if (host.parentNode) host.parentNode.removeChild(host); root.classList.remove('vi-on'); }
+  function skip() { if (done) return; host.classList.add('vi-skip'); setTimeout(finish, 280); }
+  host.addEventListener('pointerdown', skip);
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip(); });
+  setTimeout(finish, TL.end + 250);
+})();
+  </script>
+    <a class="skip" href="#about">Skip to content</a>
 
   <!-- ===== TOP BAR ===== -->
   <header class="topbar">
@@ -379,10 +556,10 @@
     document.addEventListener('contextmenu',function(e){if(e.target.closest('img,video'))e.preventDefault();});
     document.addEventListener('dragstart',function(e){if(e.target.closest('img,video'))e.preventDefault();});
   </script>
-  <script src="../core.js?v=202612160046" defer></script>
-  <script src="site.js?v=202612160046" defer></script>
-  <script src="carousel.js?v=202612160046" defer></script>
-  <script src="chat.js?v=202612160046" defer></script>
-  <script src="fx.js?v=202612160046" defer></script>
+  <script src="../core.js?v=202612160022" defer></script>
+  <script src="site.js?v=202612160126" defer></script>
+  <script src="carousel.js?v=202612160126" defer></script>
+  <script src="chat.js?v=202612160126" defer></script>
+  <script src="fx.js?v=202612160126" defer></script>
 </body>
 </html>

@@ -7,16 +7,14 @@
   'use strict';
   var doc = document;
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var K = RM ? 0.72 : 1;
+  var K = RM ? 0.62 : 0.8;
   function el(tag, cls) { var e = doc.createElement(tag); if (cls) e.className = cls; return e; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   /* ================= transition engine ================= */
   var ORDER = ['doors', 'goo', 'shatter', 'ink'], turn = 0;
-  var T_SHUT = Math.round(290 * K), T_HOLD = Math.round(120 * K), T_OUT = Math.round(380 * K);
+  var T_SHUT = Math.round(260 * K), T_HOLD = 30, T_OUT = Math.round(340 * K);   /* ~540 ms total */
   var SFX = { doors: ['KLANG!', 'SLAM!'], goo: ['SHLURP!', 'GLORP!'], shatter: ['KRAK!', 'SMASH!'], ink: ['SPLAT!', 'BOOM!'] };
-  var screenBox = doc.getElementById('fx-screen');
-  if (!screenBox) { screenBox = el('div', 'fx-screen'); screenBox.setAttribute('aria-hidden', 'true'); doc.body.appendChild(screenBox); }
 
   function sfxSize(W, H) { return Math.round(Math.max(40, Math.min(W * 0.17, H * 0.32))); }
 
@@ -88,101 +86,39 @@
         '<circle cx="100" cy="100" r="34" fill="none" stroke="#ffd77a" stroke-width="1.6" stroke-dasharray="1.5 4"/></svg>');
     },
     goo: function (ov, box) {
-      var c = el('canvas'); ov.appendChild(c);
-      var W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight, sc = Math.min(.5, 560 / Math.max(W, H));
-      c.width = Math.max(32, Math.round(W * sc)); c.height = Math.max(32, Math.round(H * sc));
-      var g = c.getContext('2d'), w = c.width, h = c.height, diag = Math.sqrt(w * w + h * h), u = Math.max(w, h) / 260;
-      var blobs = [], tend = [], i;
-      var anchors = [[0, 0], [w, 0], [w, h], [0, h], [w / 2, 0], [w / 2, h], [0, h / 2], [w, h / 2]];
-      for (i = 0; i < anchors.length; i++) blobs.push({ x: anchors[i][0], y: anchors[i][1], r: diag * rnd(.32, .48), s: rnd(0, 9), d: rnd(0, .25) });
-      blobs.push({ x: w * rnd(.4, .6), y: h * rnd(.4, .6), r: diag * .62, s: rnd(0, 9), d: .35 });
-      for (i = 0; i < 14; i++) {
-        var side = i % 4, x0 = side === 1 ? w : side === 3 ? 0 : rnd(0, w), y0 = side === 0 ? 0 : side === 2 ? h : rnd(0, h);
-        tend.push({ x: x0, y: y0, tx: w * rnd(.2, .8), ty: h * rnd(.2, .8), wob: rnd(.6, 1.4), s: rnd(0, 9), wd: rnd(5, 11) * u });
+      /* living black matter: blobs + tendrils animated with transform only (pre-built DOM, no canvas) */
+      var W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight, diag = Math.sqrt(W * W + H * H), i;
+      var an = [[0, 0], [100, 0], [100, 100], [0, 100], [50, 0], [50, 100], [0, 50], [100, 50], [50, 50]];
+      for (i = 0; i < an.length; i++) {
+        var s = Math.round(diag * (i === 8 ? 1.05 : rnd(.62, .85))), b = el('i', 'fx-blob');
+        b.style.cssText = 'left:' + an[i][0] + '%;top:' + an[i][1] + '%;width:' + s + 'px;height:' + s + 'px;margin:' + (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px;border-radius:' + Math.round(rnd(38, 62)) + '% ' + Math.round(rnd(38, 62)) + '% ' + Math.round(rnd(38, 62)) + '% ' + Math.round(rnd(38, 62)) + '% / ' + Math.round(rnd(38, 62)) + '% ' + Math.round(rnd(38, 62)) + '% ' + Math.round(rnd(38, 62)) + '% ' + Math.round(rnd(38, 62)) + '%;';
+        b.style.setProperty('--d', (i === 8 ? 70 : Math.round(rnd(0, 55))) + 'ms'); b.style.setProperty('--rot', Math.round(rnd(-40, 40)) + 'deg');
+        ov.appendChild(b);
       }
-      var p = 0, from = 0, to = 0, t0 = 0, dur = 1, raf = 0, clock = 0;
-      function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
-      function draw() {
-        g.clearRect(0, 0, w, h); g.lineCap = 'round';
-        for (var k = 0; k < tend.length; k++) {
-          var T = tend[k], L = Math.min(1, p * 1.6), steps = 14;
-          g.beginPath(); g.moveTo(T.x, T.y);
-          for (var j = 1; j <= steps; j++) { var f = j / steps * L, off = Math.sin(f * 9 * T.wob + clock * 7 + T.s) * 14 * u * f; g.lineTo(T.x + (T.tx - T.x) * f + off, T.y + (T.ty - T.y) * f - off * .6); }
-          g.strokeStyle = '#060207'; g.lineWidth = T.wd * (1 + p * 2.5); g.stroke();
-        }
-        for (var b = 0; b < blobs.length; b++) {
-          var B = blobs[b], q = Math.max(0, Math.min(1, (p - B.d) / (1 - B.d))), R = B.r * q;
-          if (R < 1) continue;
-          g.beginPath();
-          for (var a = 0; a <= 32; a++) { var ang = a / 32 * Math.PI * 2, rr = R * (1 + .16 * Math.sin(ang * 3 + clock * 5 + B.s) + .09 * Math.sin(ang * 7 - clock * 8 + B.s * 2)); var X = B.x + Math.cos(ang) * rr, Y = B.y + Math.sin(ang) * rr; if (a) g.lineTo(X, Y); else g.moveTo(X, Y); }
-          g.closePath(); g.fillStyle = '#060207'; g.fill(); g.lineWidth = 2 * u; g.strokeStyle = 'rgba(170,30,80,.7)'; g.stroke();
-        }
+      for (i = 0; i < 12; i++) {
+        var side = i % 4, x0 = side === 1 ? 100 : side === 3 ? 0 : rnd(0, 100), y0 = side === 0 ? 0 : side === 2 ? 100 : rnd(0, 100);
+        var tx = rnd(25, 75) / 100 * W, ty = rnd(25, 75) / 100 * H, sx = x0 / 100 * W, sy = y0 / 100 * H, L = Math.sqrt((tx - sx) * (tx - sx) + (ty - sy) * (ty - sy)), t = el('i', 'fx-tend');
+        t.style.cssText = 'left:' + x0 + '%;top:' + y0 + '%;width:' + Math.round(L) + 'px;height:' + Math.round(rnd(14, 30)) + 'px;margin-top:-10px;transform-origin:0 50%;--a:' + Math.atan2(ty - sy, tx - sx).toFixed(3) + 'rad;--d:' + Math.round(rnd(0, 40)) + 'ms;';
+        ov.appendChild(t);
       }
-      function loop(now) { var x = Math.min(1, (now - t0) / dur); p = from + (to - from) * ease(x); clock = now / 1000; draw(); if (x < 1) raf = requestAnimationFrame(loop); else raf = 0; }
-      function anim(a, bb, ms) { from = a; to = bb; dur = Math.max(1, ms); t0 = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
-      return { cover: function (ms, instant) { if (instant) { p = 1; clock = performance.now() / 1000; draw(); } else anim(0, 1, ms + 60); }, out: function (ms) { anim(1, 0, ms); } };
     }
   };
-  window.ArtifactFX = { play: play, screen: screenBox };
+  window.ArtifactFX = { play: play };
 
-  /* ================= 1. full-screen intro on every load: blast doors open ================= */
-  var boot = screenBox.querySelector('.fx-boot');
-  if (boot) {
-    screenBox._fxBusy = true;
-    boot.style.setProperty('--k', K);
-    setTimeout(function () {
-      boot.classList.remove('fx-instant');
-      requestAnimationFrame(function () {
-        boot.classList.remove('is-shut'); boot.classList.add('is-out');
-        setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); screenBox._fxBusy = false; }, T_OUT + 200);
-      });
-    }, RM ? 500 : 650);
-  } else {
-    play(screenBox, null, { type: 'doors', revealOnly: true, delay: 700, word: 'FIGHT!' });
-  }
-  var lastScreen = performance.now();
 
   /* hero energy: aura + rune ring around the core */
   var landing = doc.querySelector('.landing'), core = doc.getElementById('core');
   if (core && landing) {
-    var aura = el('i', 'fx-aura'); aura.setAttribute('aria-hidden', 'true'); landing.insertBefore(aura, core);
+    var aura = el('i', 'fx-aura'); aura.setAttribute('aria-hidden', 'true'); var fil = landing.querySelector('.filaments'); landing.insertBefore(aura, fil || core);
     var ring = el('i', 'fx-runes'); ring.setAttribute('aria-hidden', 'true'); landing.insertBefore(ring, core);
   }
 
   var lb = null, lbOpen = false;
   function chatOpen() { return !!doc.querySelector('.chat-panel.is-open'); }
 
-  /* ================= 2. full-screen slam when a section comes into view; background reveal ================= */
-  var sectors = [].slice.call(doc.querySelectorAll('.sector'));
-  if ('IntersectionObserver' in window) {
-    var seen = {};
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (e) {
-        if (!e.isIntersecting || seen[e.target.id]) return;
-        seen[e.target.id] = 1;
-        if (lbOpen || chatOpen() || performance.now() - lastScreen < 2200) return;
-        if (play(screenBox, null, {})) lastScreen = performance.now();
-      });
-    }, { threshold: 0.3 });
-    sectors.forEach(function (s) { io.observe(s); });
-  }
-
-  /* ================= 3. every ~9 s: a transition over the hero or the live background on screen ================= */
-  function visibleTarget() {
-    var vh = innerHeight, best = null, bestA = 0;
-    var list = [landing].concat(sectors);
-    for (var i = 0; i < list.length; i++) {
-      var s = list[i]; if (!s) continue; var r = s.getBoundingClientRect();
-      var a = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)); if (a > bestA) { bestA = a; best = s; }
-    }
-    if (!best || bestA < vh * 0.35) return null;
-    return best === landing ? landing : best.querySelector('.bg-sticky');
-  }
-  setInterval(function () {
-    if (doc.hidden || lbOpen || chatOpen()) return;
-    if (performance.now() - lastScreen < 3000) return;
-    var t = visibleTarget(); if (t) play(t, null, {});
-  }, 9000);
+  var sectors = [];
+  /* safety: never leave the page locked if the intro script failed */
+  setTimeout(function () { doc.documentElement.classList.remove('vi-on'); }, 9500);
 
   /* ================= 4. gallery: transition on every slide change ================= */
   var car = doc.getElementById('carousel'), stage = car && car.querySelector('.car-stage');
@@ -218,7 +154,7 @@
     function pad(x) { return (x < 10 ? '0' : '') + x; }
     function setImg(i) { cur = (i + n) % n; big.src = imgs[cur].currentSrc || imgs[cur].src; big.alt = imgs[cur].alt; cap.textContent = imgs[cur].alt; count.textContent = pad(cur + 1) + ' / ' + pad(n); }
     function openLb(i) {
-      lastFocus = doc.activeElement; setImg(i); lbOpen = true;
+      lastFocus = doc.activeElement; setImg(i); lbOpen = true; warm(i + 1); warm(i - 1);
       lb.classList.add('is-open'); doc.documentElement.classList.add('fx-lock');
       setTimeout(function () { close.focus(); }, 30);
       play(frame, null, { revealOnly: true, delay: 60 });
@@ -228,7 +164,9 @@
       var dots = car.querySelectorAll('.car-dots button'); if (dots[cur] && cur !== activeIndex()) dots[cur].click();
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
-    function step(d) { var to = cur + d; play(frame, function () { setImg(to); }, {}); }
+    var cache = {};
+    function warm(i) { i = (i + n) % n; if (cache[i]) return cache[i]; var im = new Image(); im.src = imgs[i].currentSrc || imgs[i].src; cache[i] = (im.decode ? im.decode() : Promise.resolve()).catch(function () {}); return cache[i]; }
+    function step(d) { var to = cur + d; warm(to).then(function () { play(frame, function () { setImg(to); warm(to + d); }, {}); }); }
     prev.addEventListener('click', function () { step(-1); });
     next.addEventListener('click', function () { step(1); });
     close.addEventListener('click', closeLb);
