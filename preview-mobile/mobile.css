@@ -142,3 +142,13 @@
   .landing-copy { bottom: 132px; }
   .core-greet, .core-greet.is-on { bottom: 74px; }
 }
+
+/* ---- v7: phone only: the yellow "tap me" cue becomes a small stacked pill that sits just under the logo core,
+   inside the gap between the two lower circles (Watch / Order), so it touches no circle, label or bubble ---- */
+@media (max-width: 759px) {
+  .core-cue { width: min-content; max-width: 124px; white-space: normal; font-size: 12px; line-height: 1.08;
+    padding: 4px 8px 3px; letter-spacing: .03em; gap: 4px; text-align: center; justify-content: center;
+    top: calc(var(--cy) + var(--core) * .5 + 2px); }
+  .core-cue > span { text-align: center; }
+  .core-cue .bubble-ico { width: 14px; height: 14px; }
+}
