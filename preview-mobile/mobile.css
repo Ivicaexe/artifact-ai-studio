@@ -1,6 +1,11 @@
 /* Artifact.AI Studio – mobile preview only (/preview-mobile/).
    Everything is inside max-width queries, so at desktop widths (1280px) the page is exactly the main site. */
 
+/* phones: lighter painting, same look */
+@media (max-width: 759px) {
+  .bg-shade::after { opacity: .35; }
+}
+
 @media (max-width: 759px) {
   :root { --header-h: 160px; --gutter: 16px; }
   html, body { max-width: 100%; overflow-x: clip; }
@@ -84,4 +89,9 @@
   /* chat button label hidden on phones: it overlapped card titles and the gallery controls */
   .fab-badge { display: none; }
 
+}
+
+@media (max-width: 759px) {
+  .hero-title { white-space: nowrap; font-size: clamp(30px, 10.2vw, 46px); }
+  .topbar .brand { white-space: nowrap; }
 }
