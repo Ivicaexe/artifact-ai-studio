@@ -135,3 +135,10 @@
   /* de/fr phones: the menu takes 3 rows, so size the hero to the real header height and keep the buttons on the first screen */
   html[lang="de"] .landing, html[lang="fr"] .landing { height: max(480px, calc(100svh - 230px)); }
 }
+
+/* ---- v6: hero buttons may wrap to 2 lines so no language gets cut off; more room under a 2-line tagline (ru at 360) ---- */
+@media (max-width: 759px) {
+  .landing-cta .btn { white-space: normal; font-size: 15px; line-height: 1.1; padding: 9px 10px; letter-spacing: .05em; }
+  .landing-copy { bottom: 132px; }
+  .core-greet, .core-greet.is-on { bottom: 74px; }
+}

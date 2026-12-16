@@ -37,7 +37,25 @@
     narrow = W < 720; coarse = narrow || window.matchMedia('(pointer: coarse)').matches;
     stage.style.removeProperty('--core');
     coreR = coreEl.offsetWidth / 2; nodeR = nodeEls[0].offsetWidth / 2;
-    if (narrow) {
+    var pmRadial = narrow && W < 720 && matchMedia('(max-width: 759px)').matches;
+    if (pmRadial) {
+      /* preview-mobile only: same radial hero as the main site (core in the middle, 5 sectors around it, title below) */
+      stage.style.minHeight = '';
+      H = stage.clientHeight;
+      var labB = nodeEls[0].querySelector('.node-label'); 
+      var labH = labB ? labB.offsetHeight + 8 : 40;
+      var yTop = 8 + nodeR;
+      var yBot = copyEl.offsetTop - 14 - nodeR - labH;
+      var ry = Math.max(90, (yBot - yTop) / 1.643);
+      cx = W / 2; cy = yTop + ry;
+      var wantCore = Math.min(W * 0.30, 124);
+      coreR = wantCore / 2; stage.style.setProperty('--core', Math.round(wantCore) + 'px');
+      var rx = Math.max(60, W / 2 - nodeR - 8);
+      nodes.forEach(function (n, i) {
+        var a = ANG[i] * Math.PI / 180;
+        n.bx = cx + Math.cos(a) * rx; n.by = cy + Math.sin(a) * ry;
+      });
+    } else if (narrow) {
       var top = copyEl.offsetTop + copyEl.offsetHeight;
       cx = W / 2; cy = top + 26 + coreR;
       var xs = [0.27, 0.73, 0.27, 0.73, 0.5], y0 = cy + coreR + 118, gap = nodeR * 2 + 62;
