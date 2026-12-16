@@ -1,0 +1,87 @@
+/* Artifact.AI Studio – mobile preview only (/preview-mobile/).
+   Everything is inside max-width queries, so at desktop widths (1280px) the page is exactly the main site. */
+
+@media (max-width: 759px) {
+  :root { --header-h: 160px; --gutter: 16px; }
+  html, body { max-width: 100%; overflow-x: clip; }
+
+  /* ---- top bar: logo + language on row 1, all menu links on row 2 ---- */
+  .topbar { flex-wrap: wrap; height: auto; align-content: flex-start; padding: 4px 12px 0; gap: 0 8px; }
+  .topbar .brand { order: 1; font-size: 17px; letter-spacing: .08em; min-height: 48px; }
+  .topbar .brand span { display: inline; }
+  .topbar .brand-logo { width: 32px; height: 32px; }
+  .topbar .lang-sw { order: 2; margin-left: auto; }
+  .topbar .nav { order: 3; flex: 0 0 100%; width: 100%; min-width: 0; height: auto; display: flex; flex-wrap: wrap; align-items: stretch;
+    justify-content: center; gap: 0 16px; padding: 0 2px; overflow: visible; border-top: 1px solid rgba(217, 164, 65, .18); }
+  .topbar .nav a, html[lang] .topbar .nav a { display: inline-flex; align-items: center; font-size: 16px; letter-spacing: .05em; padding: 0; min-height: 44px; min-width: 44px; justify-content: center; }
+  .topbar .nav a::after { bottom: 6px; }
+  .topbar .nav a[href="#about"] { display: inline-flex; }
+  html[lang="de"] .topbar .nav, html[lang="fr"] .topbar .nav { gap: 18px; }
+
+  /* language switcher: sized for a real phone screen (the main site enlarges it for the scaled 1024px layout) */
+  .lang-btn { height: 44px; min-width: 84px; padding: 0 12px; font-size: 17px; gap: 7px; }
+  .lang-btn svg { width: 20px; height: 20px; }
+  .lang-menu { min-width: 0; width: min(320px, calc(100vw - 24px)); padding: 8px; gap: 6px; }
+  .lang-menu button { min-height: 48px; font-size: 16px; padding: 8px 10px; }
+  .lang-menu button b { min-width: 30px; }
+  .to-top { width: 52px; height: 52px; border-width: 3px; }
+
+  /* ---- hero: title, core, sectors ---- */
+  .landing-copy { top: 22px; }
+  .kicker { font-size: 16px; }
+  .core-greet, .core-greet span { font-size: 16px; }
+  .node-label b { font-size: 18px; }
+  .core-cue { width: max-content; white-space: normal; max-width: calc(100vw - 28px); text-align: center; justify-content: center; flex-wrap: nowrap; line-height: 1.15; }
+  .core-cue .bubble-ico { flex: none; }
+  .node-label small { font-size: 14px; }
+
+  /* ---- sections ---- */
+  .eyebrow, .eyebrow span { font-size: 16px; }
+  .sec-lead, .more, .cta-sub, .step p, .service p, .benefits li, .about-card p, .car-caption, .inq-or, .chat-link { font-size: 16px; }
+  .car-caption { font-size: 16px; }
+
+  /* video clips: stacked panels, one per row */
+  .reel, .reel-3 { display: grid; grid-template-columns: 1fr; gap: 22px; overflow: visible; padding-bottom: 0; justify-items: center; }
+  .clip { flex: none; width: 100%; max-width: 340px; }
+
+  /* gallery: full width, controls easy to tap, dots wrap onto two lines */
+  .carousel { width: 100%; }
+  .car-stage { min-height: 380px; height: min(70dvh, 560px); }
+  .car-btn { width: 46px; height: 46px; margin-top: -23px; }
+  .car-toggle { width: 44px; height: 44px; }
+  .car-ui { gap: 8px 12px; }
+  .car-dots { flex-wrap: wrap; justify-content: center; max-width: 100%; flex: 1 1 100%; order: 3; gap: 0; }
+  .car-dots button { width: 44px; height: 44px; }
+  .car-count { font-size: 16px; }
+
+  /* services, steps, links: one column */
+  .services-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .benefits { grid-template-columns: 1fr; }
+  .links-grid { grid-template-columns: 1fr; }
+  .link-btn { min-height: 56px; font-size: 20px; }
+
+  /* forms */
+  .inquiry-form label { font-size: 16px; }
+  .muted.small, p.muted.small { font-size: 16px; }
+
+  /* chat */
+  .chat-panel { left: 8px; right: 8px; width: auto; max-width: none; }
+  .msg { font-size: 16px; }
+  .chip { font-size: 16px; min-height: 44px; padding: 10px 14px; }
+  .chat-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 8px; }
+  .chat-close { width: 44px; height: 44px; }
+  .chat-form button { height: 44px; }
+  p a[data-i18n="svc.thissite"] { display: inline-block; padding: 11px 2px; margin: -11px 0; }
+  .chat-head small { font-size: 15px; }
+  .chat-note { font-size: 14px; }
+  .lead-form input, .lead-form button { min-height: 44px; }
+
+  /* footer */
+  .footer-tag { font-size: 16px; }
+  .footer-copy, .footer-copy span { font-size: 16px; }
+
+  /* chat button label hidden on phones: it overlapped card titles and the gallery controls */
+  .fab-badge { display: none; }
+
+}
