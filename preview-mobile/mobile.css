@@ -95,3 +95,27 @@
   .hero-title { white-space: nowrap; font-size: clamp(30px, 10.2vw, 46px); }
   .topbar .brand { white-space: nowrap; }
 }
+
+/* ---- v4: phone hero like the main site: core in the middle, 5 sectors around it, title below (positions by preview-mobile/core.js) ---- */
+@media (max-width: 759px) {
+  .landing { --node: 64px; height: clamp(600px, calc(100svh - 150px), 760px); min-height: 0; }
+  .landing-copy { top: auto; bottom: 124px; }
+  .landing-cta { bottom: 14px; }
+  .landing-cta .btn-row { flex-direction: row; justify-content: center; gap: 10px; }
+  .landing-cta .btn { width: auto; flex: 0 1 auto; padding: 12px 14px; font-size: 16px; white-space: nowrap; }
+  .node-label b { font-size: 15px; }
+  .node[data-sector="arhekton"] .node-label { position: absolute; left: calc(100% + 8px); top: calc(var(--node) / 2); transform: translateY(-50%); align-items: flex-start; white-space: nowrap; }
+
+  /* title: one line, never broken at the dots, smaller than before */
+  .hero-title { display: block; width: max-content; max-width: 100%; margin: 0 auto; white-space: nowrap; font-size: clamp(28px, 8.8vw, 40px); }
+  .hero-title .ch, .hero-title .ai { white-space: nowrap; }
+
+  /* greeting bubble: small, in the free spot upper right of the core, not over the logo */
+  .core-greet { left: 6px; right: auto; width: 124px; top: 6px; border-radius: 16px 16px 4px 16px; transform-origin: 100% 100%; }
+  .core-greet::after { left: auto; right: -12px; border-left: 0; border-bottom: 0; border-right: 3px solid var(--ink-dark); border-top: 3px solid var(--ink-dark); }
+  
+  .core-greet { padding: 5px 16px 5px 8px; font-size: 11.5px; line-height: 1.2; }
+  .core-greet b { font-size: 13px; }
+  .core-greet b { font-size: 14px; }
+  .core-cue { font-size: 14px; padding: 6px 10px 5px; }
+}
