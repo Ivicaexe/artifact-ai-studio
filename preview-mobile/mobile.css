@@ -119,3 +119,19 @@
   .core-greet b { font-size: 14px; }
   .core-cue { font-size: 14px; padding: 6px 10px 5px; }
 }
+
+/* ---- v5: greeting bubble sits in the gap between the tagline and the two buttons, never over the circles or the logo ---- */
+@media (max-width: 759px) {
+  .core-greet, .core-greet.is-on { left: 50%; right: auto; top: auto; bottom: 68px; width: min(330px, calc(100vw - 24px));
+    padding: 4px 26px 4px 10px; font-size: 12.5px; line-height: 1.2; text-align: center;
+    border-radius: 14px; transform: translateX(-50%) rotate(-1deg); transform-origin: 50% 100%; }
+  .core-greet:not(.is-on) { transform: translateX(-50%) scale(.6) rotate(-2deg); }
+  .core-greet b { display: inline; font-size: 12.5px; margin: 0 4px 0 0; }
+  .core-greet span:not(.greet-x) { font-size: 12.5px; }
+  .core-greet::after { left: 50%; right: auto; bottom: auto; top: -11px; width: 14px; height: 14px;
+    border: 0; border-left: 3px solid var(--ink-dark); border-top: 3px solid var(--ink-dark); transform: translateX(-50%) rotate(45deg); }
+  .landing-copy { bottom: 124px; }
+  .landing { height: clamp(600px, calc(100svh - var(--header-h) - 8px), 760px); }
+  /* de/fr phones: the menu takes 3 rows, so size the hero to the real header height and keep the buttons on the first screen */
+  html[lang="de"] .landing, html[lang="fr"] .landing { height: max(480px, calc(100svh - 230px)); }
+}
