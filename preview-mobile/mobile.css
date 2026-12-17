@@ -1,0 +1,154 @@
+/* Artifact.AI Studio – mobile preview only (/preview-mobile/).
+   Everything is inside max-width queries, so at desktop widths (1280px) the page is exactly the main site. */
+
+/* phones: lighter painting, same look */
+@media (max-width: 759px) {
+  .bg-shade::after { opacity: .35; }
+}
+
+@media (max-width: 759px) {
+  :root { --header-h: 160px; --gutter: 16px; }
+  html, body { max-width: 100%; overflow-x: clip; }
+
+  /* ---- top bar: logo + language on row 1, all menu links on row 2 ---- */
+  .topbar { flex-wrap: wrap; height: auto; align-content: flex-start; padding: 4px 12px 0; gap: 0 8px; }
+  .topbar .brand { order: 1; font-size: 17px; letter-spacing: .08em; min-height: 48px; }
+  .topbar .brand span { display: inline; }
+  .topbar .brand-logo { width: 32px; height: 32px; }
+  .topbar .lang-sw { order: 2; margin-left: auto; }
+  .topbar .nav { order: 3; flex: 0 0 100%; width: 100%; min-width: 0; height: auto; display: flex; flex-wrap: wrap; align-items: stretch;
+    justify-content: center; gap: 0 16px; padding: 0 2px; overflow: visible; border-top: 1px solid rgba(217, 164, 65, .18); }
+  .topbar .nav a, html[lang] .topbar .nav a { display: inline-flex; align-items: center; font-size: 16px; letter-spacing: .05em; padding: 0; min-height: 44px; min-width: 44px; justify-content: center; }
+  .topbar .nav a::after { bottom: 6px; }
+  .topbar .nav a[href="#about"] { display: inline-flex; }
+  html[lang="de"] .topbar .nav, html[lang="fr"] .topbar .nav { gap: 18px; }
+
+  /* language switcher: sized for a real phone screen (the main site enlarges it for the scaled 1024px layout) */
+  .lang-btn { height: 44px; min-width: 84px; padding: 0 12px; font-size: 17px; gap: 7px; }
+  .lang-btn svg { width: 20px; height: 20px; }
+  .lang-menu { min-width: 0; width: min(320px, calc(100vw - 24px)); padding: 8px; gap: 6px; }
+  .lang-menu button { min-height: 48px; font-size: 16px; padding: 8px 10px; }
+  .lang-menu button b { min-width: 30px; }
+  .to-top { width: 52px; height: 52px; border-width: 3px; }
+
+  /* ---- hero: title, core, sectors ---- */
+  .landing-copy { top: 22px; }
+  .kicker { font-size: 16px; }
+  .core-greet, .core-greet span { font-size: 16px; }
+  .node-label b { font-size: 18px; }
+  .core-cue { width: max-content; white-space: normal; max-width: calc(100vw - 28px); text-align: center; justify-content: center; flex-wrap: nowrap; line-height: 1.15; }
+  .core-cue .bubble-ico { flex: none; }
+  .node-label small { font-size: 14px; }
+
+  /* ---- sections ---- */
+  .eyebrow, .eyebrow span { font-size: 16px; }
+  .sec-lead, .more, .cta-sub, .step p, .service p, .benefits li, .about-card p, .car-caption, .inq-or, .chat-link { font-size: 16px; }
+  .car-caption { font-size: 16px; }
+
+  /* video clips: stacked panels, one per row */
+  .reel, .reel-3 { display: grid; grid-template-columns: 1fr; gap: 22px; overflow: visible; padding-bottom: 0; justify-items: center; }
+  .clip { flex: none; width: 100%; max-width: 340px; }
+
+  /* gallery: full width, controls easy to tap, dots wrap onto two lines */
+  .carousel { width: 100%; }
+  .car-stage { min-height: 380px; height: min(70dvh, 560px); }
+  .car-btn { width: 46px; height: 46px; margin-top: -23px; }
+  .car-toggle { width: 44px; height: 44px; }
+  .car-ui { gap: 8px 12px; }
+  .car-dots { flex-wrap: wrap; justify-content: center; max-width: 100%; flex: 1 1 100%; order: 3; gap: 0; }
+  .car-dots button { width: 44px; height: 44px; }
+  .car-count { font-size: 16px; }
+
+  /* services, steps, links: one column */
+  .services-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .benefits { grid-template-columns: 1fr; }
+  .links-grid { grid-template-columns: 1fr; }
+  .link-btn { min-height: 56px; font-size: 20px; }
+
+  /* forms */
+  .inquiry-form label { font-size: 16px; }
+  .muted.small, p.muted.small { font-size: 16px; }
+
+  /* chat */
+  .chat-panel { left: 8px; right: 8px; width: auto; max-width: none; }
+  .msg { font-size: 16px; }
+  .chip { font-size: 16px; min-height: 44px; padding: 10px 14px; }
+  .chat-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 8px; }
+  .chat-close { width: 44px; height: 44px; }
+  .chat-form button { height: 44px; }
+  p a[data-i18n="svc.thissite"] { display: inline-block; padding: 11px 2px; margin: -11px 0; }
+  .chat-head small { font-size: 15px; }
+  .chat-note { font-size: 14px; }
+  .lead-form input, .lead-form button { min-height: 44px; }
+
+  /* footer */
+  .footer-tag { font-size: 16px; }
+  .footer-copy, .footer-copy span { font-size: 16px; }
+
+  /* chat button label hidden on phones: it overlapped card titles and the gallery controls */
+  .fab-badge { display: none; }
+
+}
+
+@media (max-width: 759px) {
+  .hero-title { white-space: nowrap; font-size: clamp(30px, 10.2vw, 46px); }
+  .topbar .brand { white-space: nowrap; }
+}
+
+/* ---- v4: phone hero like the main site: core in the middle, 5 sectors around it, title below (positions by preview-mobile/core.js) ---- */
+@media (max-width: 759px) {
+  .landing { --node: 64px; height: clamp(600px, calc(100svh - 150px), 760px); min-height: 0; }
+  .landing-copy { top: auto; bottom: 124px; }
+  .landing-cta { bottom: 14px; }
+  .landing-cta .btn-row { flex-direction: row; justify-content: center; gap: 10px; }
+  .landing-cta .btn { width: auto; flex: 0 1 auto; padding: 12px 14px; font-size: 16px; white-space: nowrap; }
+  .node-label b { font-size: 15px; }
+  .node[data-sector="arhekton"] .node-label { position: absolute; left: calc(100% + 8px); top: calc(var(--node) / 2); transform: translateY(-50%); align-items: flex-start; white-space: nowrap; }
+
+  /* title: one line, never broken at the dots, smaller than before */
+  .hero-title { display: block; width: max-content; max-width: 100%; margin: 0 auto; white-space: nowrap; font-size: clamp(28px, 8.8vw, 40px); }
+  .hero-title .ch, .hero-title .ai { white-space: nowrap; }
+
+  /* greeting bubble: small, in the free spot upper right of the core, not over the logo */
+  .core-greet { left: 6px; right: auto; width: 124px; top: 6px; border-radius: 16px 16px 4px 16px; transform-origin: 100% 100%; }
+  .core-greet::after { left: auto; right: -12px; border-left: 0; border-bottom: 0; border-right: 3px solid var(--ink-dark); border-top: 3px solid var(--ink-dark); }
+  
+  .core-greet { padding: 5px 16px 5px 8px; font-size: 11.5px; line-height: 1.2; }
+  .core-greet b { font-size: 13px; }
+  .core-greet b { font-size: 14px; }
+  .core-cue { font-size: 14px; padding: 6px 10px 5px; }
+}
+
+/* ---- v5: greeting bubble sits in the gap between the tagline and the two buttons, never over the circles or the logo ---- */
+@media (max-width: 759px) {
+  .core-greet, .core-greet.is-on { left: 50%; right: auto; top: auto; bottom: 68px; width: min(330px, calc(100vw - 24px));
+    padding: 4px 26px 4px 10px; font-size: 12.5px; line-height: 1.2; text-align: center;
+    border-radius: 14px; transform: translateX(-50%) rotate(-1deg); transform-origin: 50% 100%; }
+  .core-greet:not(.is-on) { transform: translateX(-50%) scale(.6) rotate(-2deg); }
+  .core-greet b { display: inline; font-size: 12.5px; margin: 0 4px 0 0; }
+  .core-greet span:not(.greet-x) { font-size: 12.5px; }
+  .core-greet::after { left: 50%; right: auto; bottom: auto; top: -11px; width: 14px; height: 14px;
+    border: 0; border-left: 3px solid var(--ink-dark); border-top: 3px solid var(--ink-dark); transform: translateX(-50%) rotate(45deg); }
+  .landing-copy { bottom: 124px; }
+  .landing { height: clamp(600px, calc(100svh - var(--header-h) - 8px), 760px); }
+  /* de/fr phones: the menu takes 3 rows, so size the hero to the real header height and keep the buttons on the first screen */
+  html[lang="de"] .landing, html[lang="fr"] .landing { height: max(480px, calc(100svh - 230px)); }
+}
+
+/* ---- v6: hero buttons may wrap to 2 lines so no language gets cut off; more room under a 2-line tagline (ru at 360) ---- */
+@media (max-width: 759px) {
+  .landing-cta .btn { white-space: normal; font-size: 15px; line-height: 1.1; padding: 9px 10px; letter-spacing: .05em; }
+  .landing-copy { bottom: 132px; }
+  .core-greet, .core-greet.is-on { bottom: 74px; }
+}
+
+/* ---- v7: phone only: the yellow "tap me" cue becomes a small stacked pill that sits just under the logo core,
+   inside the gap between the two lower circles (Watch / Order), so it touches no circle, label or bubble ---- */
+@media (max-width: 759px) {
+  .core-cue { width: min-content; max-width: 124px; white-space: normal; font-size: 12px; line-height: 1.08;
+    padding: 4px 8px 3px; letter-spacing: .03em; gap: 4px; text-align: center; justify-content: center;
+    top: calc(var(--cy) + var(--core) * .5 + 2px); }
+  .core-cue > span { text-align: center; }
+  .core-cue .bubble-ico { width: 14px; height: 14px; }
+}
